@@ -1,0 +1,8 @@
+{
+  "version": "mutual-choice-xiv.2",
+  "status": "Follow-up designed after seeing the primary result. Separate from the original endpoint.",
+  "reason": "A learner who knows that informed teaching guarantees some new move can forecast that success perfectly.",
+  "question": "Can probability of success on a single random challenge increase while forecasts are accurate under both known policies and still at most 1/3?",
+  "timing": "Tell the learner the arm. Freeze its forecast before the lesson and challenge draw. A uniform model or the correct model goes through the same offer policy. After the teacher leaves, draw one of six named distance-two transpositions uniformly and independently. Search using only the retained primitives for this specific target. Verify on all labelings.",
+  "predictions": "Given any initial edge, 2/36 for uniform assignment and 6/36 under informed assignment. Score every model draw and named challenge in both arms, including misses. Check for losses as well as gains within matched draws. Report underconfidence and changes in the challenge distribution separately."
+}
