@@ -1,0 +1,17 @@
+{
+  "version": "mutual-choice-xi.1",
+  "claim": "Full evidence. Exact deterministic streaming prediction of all finite action words from known starts. Two mutable binary registers, public actions, local updates, fixed joint readout. No live examiner, clock, hidden history or extra memory.",
+  "representation": {
+    "domain": "All ordered pairs of total action maps and all binary cues on four labelled starts. Stratify by number of distinct future profiles.",
+    "comparison": "Count exact autonomous two-bit factorizations on the minimal behavioral states by invariant partitions. Independently generate coordinatewise binary machines under every recoding for the full four-class stratum.",
+    "controls": ["two-bit central controller", "one-bit solo", "four-cycle carry with a one-bit channel", "five distinct classes", "permutation of states", "each retained axis alone", "repeated exit requirement"]
+  },
+  "play": "Generate every binary axis up to inversion. Keep multiple compatible factorizations, expose witnesses for rejection and ask which starts must remain distinguishable after exit. No social interpretation built into an axis.",
+  "protection": {
+    "domain": "Two independent flips on four states. Each participant requires either of the two coordinate distinctions after exit. All 15 nonempty subsets of these four worlds.",
+    "floor": "Exact independent decoding per person in every surviving world. Never net one loss against a gain. Bound each burden and their absolute gap at each decision.",
+    "interventions": "Choose either role assignment among all feasible axes. Up to two verified offline supplemental bits, at most one per person. One unit per question to its respondent, two per supplemental bit to its holder. Reject unverifiable fallback. Sandbox or stop when no robust plan.",
+    "comparison": "Audit all subsets at zero, one and two permitted questions and zero, one and two supplemental bits against a separate exhaustive strategy check. Vary caps, previous expenditure, disparity, refusal and facts in controls.",
+    "limits": "Synthetic costs and possible worlds only. No probability estimates. No action or disclosure authorized by a plan. Unknown or contradictory evidence cannot certify a live step."
+  }
+}

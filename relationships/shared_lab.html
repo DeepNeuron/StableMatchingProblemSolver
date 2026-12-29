@@ -1,0 +1,162 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mutual Choice XI · The Birth of a Shared World</title>
+<style>/*SHARED*/
+h1{font-size:clamp(35px,6vw,59px)}h2{margin:16px 0 10px}.card{min-width:0}
+button{font-weight:600}button:hover{box-shadow:0 0 0 2px #cf8e68}
+nav button:hover{box-shadow:none;color:#9b4326}
+.controls,.path{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.a,.b{color:white;border:none;background:#22645c;padding:9px 15px}.b{background:#a44328}
+label{padding:6px 0;font-size:15px}.board{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
+.board button,.tile{background:#e2eee6;border:2px solid transparent;padding:13px 3px}
+.board .active{border-color:#a44328;background:#fae6cd}
+.tile{text-align:center}#wire[hidden]{display:none}.board b{display:block;font:28px Georgia,serif}.board small{font-size:12px}
+.bits,.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bits div{padding:13px;border-radius:9px;background:#22645c;color:white;text-align:center}
+.bits div+div{background:#a44328}.bits b{display:block;font:48px Georgia,serif}
+.verdict{font:24px/1.25 Georgia,serif;color:#924225;margin:12px 0}
+.path span{background:#ddeadf;border-radius:7px;padding:6px 8px;font-size:14px}
+.test{border-top:1px solid #c8d6ca;padding:11px 0 5px}
+.test b{display:block;color:#1b655e}.test small{margin:5px 0}
+#trace{overflow-wrap:anywhere}.card select{margin-bottom:6px}
+@media(max-width:530px){nav{gap:10px}nav button{font-size:13px}header span{max-width:112px}
+.pair{grid-template-columns:1fr;gap:0}.line{gap:4px}.bits div{font-size:14px}}
+</style></head><body><main>
+<header><b><svg width="40" height="30" viewBox="0 0 40 30" fill="none" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="5" stroke="#22645c"/><rect x="14" y="4" width="24" height="24" rx="5" stroke="#a44328"/><path d="M15 15h10" stroke="#183636"/></svg>Mutual Choice XI</b><span>Offline · Synthetic lab</span></header>
+<h1>The Birth of a <i>Shared World</i></h1>
+<p>Both agents have all the evidence. Each can remember one bit. Can they track four situations together, and what can each still tell apart if the other leaves?</p>
+<nav aria-label="Experiments"><button>01 · Play</button><button>02 · Axes</button><button>03 · Exit risk</button></nav>
+<section>
+<div class="grid"><div class="card"><div class="eyebrow">Choose a start</div>
+<div id="board" class="board"></div>
+<label for="mechanism">Action rule</label>
+<select id="mechanism"><option>Flip a column or row</option><option>Count around a cycle</option></select>
+<div class="controls"><button id="left" class="a">A acts</button><button id="right" class="b">B acts</button><button id="reset">Reset</button></div>
+<small id="trace"></small></div>
+<div class="card" aria-live="polite">
+<div class="eyebrow">What each agent remembers</div>
+<div id="bits" class="bits"></div>
+<p class="verdict" id="light"></p><p id="explain"></p>
+<label id="wire" hidden><input type="checkbox" id="carry">Share the previous low bit on each tick</label>
+<button id="explore">Explore another pair of axes →</button>
+</div></div>
+<div class="card"><h3>Try the harder world</h3><p>The light comes on only at start 0. In the flip game A changes the column and B changes the row. In the cycle either action advances one place. A single two-bit controller handles both games. Separate one-bit memories face a new obstacle on the cycle.</p></div>
+</section>
+<section hidden>
+<h2>Let the agents invent their axes</h2>
+<p>We tested every binary grouping of the four starts. Three nonconstant groupings can update locally through both flips. The names below describe the patterns after discovery.</p>
+<div class="grid">
+<div class="card"><label for="basis">Which axis does each keep?</label><select id="basis"></select>
+<div id="tiles" class="board"></div><small>Each tile shows the two local bits. All six assignments track the same four starts. None is uniquely selected by prediction alone.</small>
+<div class="controls"><button id="try" class="a">Play with these axes</button></div></div>
+<div class="card"><h3>What would change the choice?</h3><label for="owner">Whose local distinction matters?</label><select id="owner"><option>A</option><option>B</option></select>
+<label for="comparison">Which starts must they tell apart?</label><select id="comparison"></select>
+<p class="verdict" id="remaining"></p><div class="path" id="candidates"></div>
+<small>Only frames that separate the selected starts for this person remain. One comparison can leave several frames open. A personal name or interpretation is still theirs to choose.</small></div></div>
+<div class="card"><h3>A third way to see the same world</h3><p>Row and column are familiar. The diagonal asks whether row and column agree. Both flips reverse that answer. Either original coordinate plus the diagonal is enough to reconstruct the other coordinate.</p></div>
+</section>
+<section hidden>
+<h2>What if we lose the shared tool?</h2>
+<p>This separate exercise begins with A holding row and B holding column. An exit need is a distinction the person must still be able to make alone. A verified extra bit supplies the missing coordinate independently.</p>
+<div class="grid">
+<div class="card">
+<div class="pair"><div><label for="needA">A needs</label><select id="needA"><option>Unknown</option><option>Row</option><option>Column</option></select></div><div><label for="needB">B needs</label><select id="needB"><option>Unknown</option><option>Row</option><option>Column</option></select></div></div>
+<label for="copies">Extra portable bits available</label><select id="copies"><option>0</option><option selected>1</option><option>2</option></select>
+<label for="mode">Counterfactual</label>
+<select id="mode"><option>One optional question</option><option>No questions</option><option>A declines questions</option><option>B declines questions</option><option>A’s backup is unverified</option><option>B’s backup is unverified</option><option>A’s burden cap drops to 1</option><option>B’s burden cap drops to 1</option></select>
+<label for="gap">Maximum cost difference at each step</label>
+<select id="gap"><option>0</option><option>1</option><option selected>2</option></select>
+<small>One question costs its respondent 1. A portable bit costs its holder 2. Default cap per person is 3. These are fictional costs. Unknown means either coordinate remains possible.</small></div>
+<div class="card" aria-live="polite"><div class="eyebrow">Before commitment</div><p id="warning"></p>
+<div class="eyebrow">Conditional recommendation</div>
+<p class="verdict" id="advice"></p><div id="plans"></div><small id="risknote"></small></div>
+</div>
+<div class="card"><h3>Keep the experiment voluntary</h3><p>Every branch must protect both exit needs. Neither person owes an answer. A refusal leaves the fact open. Recheck permission at the next step. A proposed plan authorizes no copying, continued contact or participation.</p></div>
+</section>
+<details class="card"><summary>Try a question together · optional</summary>
+<p>Use fictional examples first. Each person can pass, rename the categories or stop. No answer is entered or saved.</p>
+<div class="eyebrow" id="theme"></div><p class="verdict" id="prompt"></p><p id="change"></p>
+<div class="controls"><button id="another">Another question</button><button id="pass">Pass</button></div></details>
+<footer><span>Mutual Choice · XI</span><span>Synthetic examples only</span></footer></main>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id),nav=[...document.querySelectorAll("nav button")];
+function tab(i){
+ nav.forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+ document.querySelectorAll("section").forEach((s,j)=>s.hidden=i!==j);
+}
+nav.forEach((b,i)=>b.onclick=()=>tab(i));
+let start=0,sequence=[];
+const current=()=>data.frames[el("basis").selectedIndex];
+const clock=()=>el("mechanism").selectedIndex===1;
+function play(){
+ const f=current(),cycle=clock(),wire=el("carry").checked;
+ let x=start, bits=cycle?[start>>1,start%2]:f.axes.map(p=>p[start]);
+ for(const a of sequence){
+  if(cycle){x=(x+1)%4;bits=[wire?bits[0]^bits[1]:null,1-bits[1]]}
+  else{x^=1<<a;bits=bits.map((v,i)=>f.steps[i][a][v])}
+ }
+ const names=cycle?["High","Low"]:f.names;
+ el("board").innerHTML=[0,1,2,3].map(i=>'<button class="'+(x===i?'active':'')+'"><small>Start</small><b>'+i+'</b></button>').join("");
+ el("board").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{start=i;reset();el("board").children[i].focus()});
+ el("bits").innerHTML=bits.map((v,i)=>'<div>'+"AB"[i]+' · '+names[i]+'<b>'+(v??"?")+'</b></div>').join("");
+ el("trace").textContent="Start "+start+" · "+(sequence.map(i=>"AB"[i]).join(" ")||"No actions yet");
+ const unresolved=bits.includes(null);
+ const cue=unresolved?null:cycle?Number(bits[0]+bits[1]===0):f.decoder[2*bits[0]+bits[1]];
+ el("light").textContent=unresolved?"Local update unavailable":"Shared light · "+(cue?"On":"Off");
+ el("wire").hidden=!cycle;
+ const [i,j]=data.conflict;
+ el("explain").textContent=!cycle?"The decoder reads both bits. Neither agent needs to see the other’s bit to update.":wire?"The previous low bit tells the high register when to flip. This uses a communication channel.":"Starts "+i+" and "+j+" have the same high bit but need different high bits after a tick. The board shows the examiner’s state. No independent two-bit assignment can track this cycle indefinitely.";
+}
+function reset(){sequence=[];play()}
+el("mechanism").onchange=reset;el("carry").onchange=reset;el("reset").onclick=reset;
+el("left").onclick=()=>{sequence.push(0);play()};
+el("right").onclick=()=>{sequence.push(1);play()};
+el("explore").onclick=()=>{tab(1);nav[1].focus()};
+el("basis").innerHTML=data.frames.map(f=>'<option>A · '+f.names[0]+' / B · '+f.names[1]+'</option>').join("");
+function axes(){
+ const f=current();
+ el("tiles").innerHTML=[0,1,2,3].map(i=>'<div class="tile"><small>Start '+i+'</small><b>'+f.axes[0][i]+' · '+f.axes[1][i]+'</b></div>').join("");
+}
+function filter(){
+ const role=el("owner").selectedIndex,index=el("comparison").selectedIndex;
+ const ids=data.questions[role][index][2];
+ el("remaining").textContent=ids.length+" of 6 assignments survive";
+ el("candidates").innerHTML=ids.map(i=>'<span>'+data.frames[i].names.join(" / ")+'</span>').join("");
+}
+function questions(){
+ el("comparison").innerHTML=data.questions[el("owner").selectedIndex].map(([x,y])=>'<option>'+x+' and '+y+'</option>').join("");
+ filter();
+}
+el("basis").onchange=()=>{axes();reset()};
+el("owner").onchange=questions;el("comparison").onchange=filter;
+el("try").onclick=()=>{el("mechanism").selectedIndex=0;start=0;reset();tab(0);nav[0].focus()};
+const settings=["needA","needB","copies","mode","gap"];
+function risk(){
+ const r=data.scenarios[settings.map(id=>el(id).selectedIndex).join("/")];
+ el("warning").textContent=r.risks.map((p,i)=>"AB"[i]+(p?" could lose the distinction between "+p.join(" and ")+".":" keeps the required distinction.")).join(" ");
+ el("advice").textContent=r.ask||(r.choices?"A protected assignment exists":"Stay in the sandbox");
+ el("plans").innerHTML=r.choices?r.choices.map((p,j)=>{
+   const names=data.frames[p.frame].names;
+   return '<div class="test"><b>'+(r.ask?(j?"If yes":"If no"):"Candidate")+'</b>'+names.map((n,i)=>"AB"[i]+" keeps "+n.toLowerCase()+(p.copies[i]?" + backup":"")).join(" · ")+'<small>Costs including any question · A '+p.cost[0]+' / B '+p.cost[1]+'</small></div>';
+ }).join(""):'<p>'+r.blocked+' of '+r.count+' possible cases fail even with the needs known.</p>';
+ el("risknote").textContent=r.choices?"Covers all "+r.count+" listed possibilities, conditional on the selected assumptions.":r.changes.length?"Changes to test under the same limits · "+r.changes.map(([c,d])=>c+" portable bit(s) and "+d+" question(s)").join(" or "):"No tested resource change works within these limits. Keep the exercise reversible.";
+}
+settings.forEach(id=>el(id).onchange=risk);
+const prompts=[
+ ["Discover an axis","What two moments do we both call “quiet” that might need different responses?","Try two imaginary scenes. One person needs time to think. The other wants to end the conversation. If the preferred responses differ, keep both possibilities open and ask before acting."],
+ ["Change the model","What fact would make our favorite explanation wrong?","Each person can suggest another explanation or an exception. If the current labels erase it, add a provisional category and try a new example."],
+ ["Asymmetric cost","If we switch roles for one harmless round, who now has to explain, translate or remember more?","Compare the additional work for each person separately. Shorten the round or simplify the task if either cost is too high."],
+ ["Test independence","If I were unavailable tomorrow, what could you still do without asking me for access?","Try recovering a fictional example from an independently controlled copy. If it needs a live account, approval or a key held by the other party, treat the fallback as unverified."],
+ ["Protect refusal","If one of us declines a question, what help or access might disappear?","Keep existing support separate from the invitation. If refusal has a penalty, pause the experiment. Do not use a personal disclosure to test this."],
+ ["Play without agreement","Could we give the same pattern two different names and still predict the next move?","Invent a name each. Try a new example. Keep both names if they help. A disagreement can reveal a missing axis without requiring either person to adopt the other’s vocabulary."]
+];
+let position=0;
+function card(){
+ const values=prompts[position];
+ ["theme","prompt","change"].forEach((id,i)=>el(id).textContent=values?values[i]:"");
+}
+el("another").onclick=()=>{position=(position+1)%prompts.length;card()};
+el("pass").onclick=()=>{position=-1;card();el("pass").closest("details").open=false};
+card();tab(0);reset();axes();questions();risk();
+</script></body></html>
