@@ -15,6 +15,18 @@ This is an offline research prototype with synthetic data. It sends no
 invitations, assigns no relationships and makes no determination of a
 participant's inner life. Keep private relationship histories out of this repo.
 
+## Mutual Choice XIII · The Freedom to Surprise
+
+[Can we understand each other better while guessing wrong more often?](Surprise.md)
+Switch learning and variation on separately. Compare three ways to produce
+the same odds, then find the first sequence that breaks one person's reserve.
+
+```sh
+python3 -m relationships.surprise_lab > Mutual-Choice-XIII.html
+python3 -m relationships.surprise_audit
+python3 tests/verify_surprise.py  # Lean 4.19.0, Std only
+```
+
 ## Mutual Choice XII · The Right to Remain Different
 
 [Can understanding and difference grow together?](Difference.md)
