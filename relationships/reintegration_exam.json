@@ -1,0 +1,16 @@
+{
+  "version": "mutual-choice-vii.1",
+  "scope": "Synthetic studio choices. Strict rankings of distinct outcomes, no personal data.",
+  "former": ["shared authorship", "private practice", "public credit", "speed"],
+  "new_outcome": "a new craft",
+  "actions": ["co-design", "rehearse", "publish", "rush"],
+  "prior_predictions": [0, 1, 2, 3],
+  "learned_predictions": "all injective maps from four actions to five outcomes",
+  "commitment_states_per_old_outcome": ["neither", "old above new", "new above old", "both"],
+  "learning": "retain the revised outcome prediction for every action and remember every lesson, including lessons no longer endorsed",
+  "normative_constraint": "only currently endorsed comparisons bind the integration test",
+  "primary": "exists a single strict order with all old comparisons intact and all current commitments honored, using all revised predictions",
+  "secondary": ["also reproduce the old choice on every nonempty action menu", "also reproduce only the top choice on the full menu", "minimum old pair reversals while honoring all commitments"],
+  "controls": ["archive only", "restored rankings with changed actions", "same actions with changed rankings", "two separately compatible lessons conflict together", "inconsistent commitments", "extra reversal beyond forced pair", "missing records", "revocation", "no automatic consent"],
+  "attacks": ["exhaustive candidate ranking search vs independent cut constraints", "all menus vs induced order", "independent minimum-reversal check", "Lean and Python agreement"]
+}
