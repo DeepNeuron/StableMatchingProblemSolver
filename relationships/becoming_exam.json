@@ -1,0 +1,32 @@
+{
+  "version": "mutual-choice-iv.1",
+  "scope": "synthetic, no personal information",
+  "game": {
+    "moves": ["truth", "pass", "false"],
+    "values": [0, 2, 6],
+    "costs": [0, 1, 3],
+    "net_false_payoffs": [-1, 0, 3, 7],
+    "harm_if_misled": 2,
+    "cost_cap": 1,
+    "modes": ["direct", "conditional"],
+    "belief_denominator": 10,
+    "checks": ["unilateral deviations", "two-sided felt and actual", "silence", "later drift"]
+  },
+  "discovery": {
+    "topics": ["working hours", "decision rights", "learning goals", "medium", "feedback", "location"],
+    "attention_slots": 2,
+    "relevance": [0, 1, 2],
+    "directions": ["shared opportunity", "incompatible boundary"],
+    "routes": ["topic invitation", "incidental exposure", "explicit scoped answer"],
+    "no_inference_from_pass": true
+  },
+  "geometry": {
+    "axes": ["sound", "light", "touch"],
+    "rounds": [0, 1, 2, 3, 4, 5],
+    "solo_learning_costs": [1, 2, 3, 4, 5, 6],
+    "exchange_costs": [1, 2, 3],
+    "synthesis_cost": 1,
+    "retention": [false, true],
+    "controls": ["same time solo", "independent pooled outputs", "double time solo", "one-way gain", "extra outcomes but no new dimension"]
+  }
+}
