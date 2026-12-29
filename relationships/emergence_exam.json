@@ -1,0 +1,20 @@
+{
+  "version": "mutual-choice-viii.1",
+  "scope": "Synthetic deterministic calibration. No personal data or real-world intervention.",
+  "ports": [0, 1, 2, 3],
+  "own_reading_at_one": [2, 3],
+  "peer_readings_at_zero": [0, 1],
+  "unseen_inputs": [2, 3, 4, 5],
+  "rule": "One affine response per learner. Each knows their own output at one and the location of the complementary zero reading in the other workshop. No other port information before probing.",
+  "exchange": "Each sends one public group containing the required port. Each teacher probes only the requested ports, sends the readings and disconnects. Each learner fits its own model locally.",
+  "primary": "Both disconnected learners predict every unseen value exactly and retain their old reading. No stored partner, instrument or live answer channel at evaluation.",
+  "controls": ["unlimited own-side probes", "fixed probes pooled after measurement", "adaptive queries without a selector on the all-zero path", "one-way teaching", "live relay cut", "corrupted lesson", "independent substitute with identical access", "unconstrained informed pool", "non-affine alternative matching both training readings"],
+  "design": "Enumerate every pair of local inputs and binary tables, every set partition of the four ports, every fixed probe subset and all total splits of two probes.",
+  "sovereignty": {
+    "minimum_indistinguishable_ports": [1, 2, 3, 4],
+    "maximum_probes_per_direction": [1, 2, 3, 4],
+    "maximum_disclosed_readings_per_teacher": [1, 2, 3, 4],
+    "assumptions": "Deterministic public request partition independent of readings, arbitrary binary tables, no private side channel. Maximum disclosure counts identifiable independent table entries, including extras.",
+    "checks": ["mutual scoped approval before probes", "partner exit", "withdrawal", "prior options preserved", "independent use", "authorship", "warning signals", "participant control", "missing evidence"]
+  }
+}

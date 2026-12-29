@@ -15,6 +15,19 @@ This is an offline research prototype with synthetic data. It sends no
 invitations, assigns no relationships and makes no determination of a
 participant's inner life. Keep private relationship histories out of this repo.
 
+## Mutual Choice VIII · The Emergence of the Third Self
+
+[Reciprocal teaching and independent use](Emergence.md) asks what each
+agent can do after the other leaves. Try the disconnected prediction
+test, vary both parties’ disclosure limits and compare with an informed
+substitute.
+
+```sh
+python3 -m relationships.emergence_lab > Mutual-Choice-VIII.html
+python3 -m relationships.emergence_audit
+python3 tests/verify_emergence.py  # Lean 4.19.0, Std only
+```
+
 ## Mutual Choice VII · The Geometry of Reintegration
 
 [Former preferences and retained learning](Reintegration.md) asks when
