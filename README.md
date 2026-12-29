@@ -15,6 +15,18 @@ This is an offline research prototype with synthetic data. It sends no
 invitations, assigns no relationships and makes no determination of a
 participant's inner life. Keep private relationship histories out of this repo.
 
+## Mutual Choice V · The Paradox of Voluntary Interdependence
+
+[Value, exit barriers and recovery](Interdependence.md) separates what
+someone gives up by leaving from what makes leaving difficult. Try the
+same reported recovery curve with two different underlying burdens.
+
+```sh
+python3 -m relationships.interdependence_lab > Mutual-Choice-V.html
+python3 -m relationships.interdependence_audit
+python3 tests/verify_interdependence.py  # Lean 4.19.0, Std only
+```
+
 ## Mutual Choice IV · The Geometry of Becoming
 
 [Disclosure, discovery and independent capabilities](Becoming.md) asks when
