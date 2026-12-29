@@ -1,0 +1,25 @@
+{
+  "version": "mutual-choice-x.1",
+  "scope": "Finite deterministic systems, binary public cue, resettable aligned anchors, two actions controlled separately. Hidden transition tables. No use of anchor identity as a feature. Synthetic only.",
+  "criterion": "Two anchors agree on the empty word and every A-only and B-only word, but differ on some mixed word. Compare partitions, never just category counts.",
+  "panel": {
+    "sizes": [1, 2, 3, 4],
+    "population": "All ordered pairs of total endomaps and all binary cues on each labelled state set, including constants and repeated maps",
+    "independent_check": "Compare closure of observable tests against propagation of separable state pairs. Compare both to observation-only learners on every system through three states.",
+    "strata": ["commuting", "noncommuting"]
+  },
+  "learning": {
+    "start": "Current cue only. Each side proposes its action as a prefix to previously productive tests. Exchange only aligned terminal cue columns.",
+    "stop": "Complete round without a strict refinement. An interrupted round cannot certify.",
+    "transfer": "Disconnect and predict every word of lengths 3 through 6 on both eight-anchor worlds from each independent vocabulary. Retain solo distinctions. Repeat with a single operator holding both actions.",
+    "accounting": "Report reset trials and primitive action calls. Solo ceiling uses unbounded repetition and aligned pooling. Operator control uses same tests and costs."
+  },
+  "controls": [
+    "eight anchors, cue at zero, A toggles bit zero and B toggles bit one",
+    "same complete solo archives with both links to anchor three removed",
+    "commuting without gain and noncommuting without gain",
+    "renaming, one-sided loss, translation failure, withdrawal between probes, missing authorization, stale round, incomplete evidence, resource-matched operator",
+    "arbitrarily delayed first mixed distinction"
+  ],
+  "interpretation": "Novelty relative to these actions, observations and evidence. No subjective meaning, autonomous moral standing, intrinsic dyadic necessity or permission inferred."
+}
