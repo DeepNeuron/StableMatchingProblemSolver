@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mutual Choice XII · The Right to Remain Different</title>
+<style>/*SHARED*/
+h1{font-size:clamp(36px,6vw,61px)}h2{margin:16px 0 10px}.card{min-width:0}
+button{font-weight:600}button:hover{box-shadow:0 0 0 2px #cf8e68}nav button:hover{box-shadow:none;color:#a44328}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.go{background:#22645c;color:white;border:none;padding:10px 14px}
+label{padding:6px 0;font-size:15px}.card select{margin-bottom:8px}
+.verdict{font:24px/1.25 Georgia,serif;color:#924225;margin:12px 0}
+.slots{display:flex;gap:5px;margin:6px 0 15px}.slots span{flex:1;padding:10px 0;background:#eee8dc;border-radius:6px;text-align:center}
+.slots .a{color:white;background:#22645c}.slots .b{color:white;background:#a44328}
+.slots .c{background:#584e74;color:white}.slots .na{background:#efeee8;color:#526764}
+#cells{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:14px 0}
+#cells span{border-radius:4px;background:#f3e9d6;text-align:center;font:13px monospace;padding:7px 0}
+#cells .on{background:#206255;color:white}#cells .off{background:#a44328;color:white}
+.cost{display:flex;gap:5px;height:30px;margin:10px 0 16px}
+.cost span{flex:1;border-radius:5px;background:#ece9df}.cost span.filled{background:#22645c}
+.cost#before span.filled{background:#a44328}
+#rule{display:block;font-size:13px}details p{margin-top:12px}
+@media(max-width:530px){nav{gap:12px}nav button{font-size:13px}header span{max-width:105px}
+.line{gap:4px}.card{padding:15px}.out>div{flex-wrap:wrap}}
+</style></head><body><main>
+<header><b><svg width="42" height="30" viewBox="0 0 42 30" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M2 15C16 15 18 4 35 4" stroke="#22645c"/><path d="M2 15C16 15 18 26 35 26" stroke="#a44328"/><circle cx="36" cy="4" r="3" fill="#22645c"/><circle cx="36" cy="26" r="3" fill="#a44328"/></svg> Mutual Choice XII</b><span>Offline · Synthetic lab</span></header>
+<h1>The Right to <i>Remain Different</i></h1>
+<p>Two collaborators learn how the other prefers to practice. Can they understand each other better, choose different paths and still keep the freedom to change their minds?</p>
+<nav aria-label="Experiments"><button>01 · Paths</button><button>02 · Offers</button><button>03 · Hidden veto</button></nav>
+<section>
+<div class="grid">
+<div class="card"><label for="case">Choose a history</label>
+<select id="case"><option value="divergence">Free divergence</option><option value="convergence">Voluntary convergence</option><option value="assimilation">Forced convergence</option><option value="fragmentation">Fragmented options</option><option value="disconnection">Loss of contact</option><option value="veto">Concealed veto</option><option value="constraint">Missing resource</option><option value="substitute">Equally informed substitute</option></select>
+<div class="line"><label for="round">Round</label><b id="progress"></b></div><input id="round" type="range" min="0" max="6" value="4">
+<p>One new activity per round. Forecasts concern which teaching format the other would select when the order of two examples is reversed.</p>
+<small>The examiner sees the whole menu. Participants see only the forecasts and choices shown here.</small>
+</div>
+<div class="card"><div class="eyebrow">Public choices · six activities</div>
+<b>Agent A</b><div class="slots" id="rowA"></div><b>Agent B</b><div class="slots" id="rowB"></div>
+<small>Dots are the common starting choice. A and B mark distinct approaches. S is a shared alternative.</small>
+<div class="verdict" id="forecast"></div><small id="coverage"></small></div></div>
+<div class="out" id="scores" aria-live="polite"></div>
+<div class="card"><div class="eyebrow">Behind the public record</div><p id="story"></p>
+<div class="controls"><button id="twin">Compare the matching history</button><button class="go" id="investigate">Look for a hidden veto →</button></div>
+<small>A policy is a complete combination of old and new choices the person can carry out independently after exit. Counting policies does not measure the value of a life.</small></div>
+<details class="card"><summary>Could I do just as well by assuming you’re like me?</summary>
+<p>Separate experiment on six binary questions. A forecasts B on the same questions both answer. Compare the forecast with simply copying A’s own answers.</p>
+<div class="line"><label for="apart">Round on this panel</label><b id="at"></b></div><input id="apart" type="range" min="0" max="6" value="4">
+<div id="comparison"></div><p class="verdict" id="lift"></p><small>Watch the last row. A always predicts the opposite of A’s own answer. Only B changes. The forecast gets better without any learning, so even beating imitation cannot establish understanding by itself.</small></details>
+</section>
+<section hidden>
+<h2>What does a better forecast actually change?</h2>
+<p>In each of three activities the partner learns which format is preferred. The corrected forecasts score 3/3, up from 0/3. Both conditions allow one offer per activity. You control which formats actually teach a portable skill.</p>
+<div class="grid">
+<div class="card"><div id="selects"></div>
+<div class="controls"><button id="fit">All aligned</button><button id="trap">More, with a loss</button></div>
+<small>Each learned skill adds an optional choice. Independent choices can be combined.</small></div>
+<div class="card" aria-live="polite">
+<div class="eyebrow">Whole policies available after exit</div>
+<div class="line"><b>Frozen forecast</b><b id="n0"></b></div><div class="cost" id="before"></div>
+<div class="line"><b>Updated forecast</b><b id="n1"></b></div><div class="cost" id="after"></div>
+<p class="verdict" id="effect"></p><p id="loss"></p></div>
+</div>
+<div class="card"><h3>Try the reverse explanation</h3><p>Imagine preferring discussion while learning a particular skill more effectively through a demonstration. What observation would let you distinguish enjoying a format from gaining an ability you can exercise later?</p>
+<small>In this model an equally informed substitute reproduces the same result. This is a test of matching support to learning conditions.</small></div>
+</section>
+<section hidden>
+<h2>Can every smaller test pass?</h2>
+<p>At the end of six rounds, ask which combinations B can actually carry out. Each test specifies some choices and leaves the rest open. A different completion may satisfy each test.</p>
+<div class="grid"><div class="card"><label for="hidden">Hidden condition</label><select id="hidden">
+<option value="veto">All-decline veto</option><option value="constraint">Missing resource</option><option value="divergence">All choices available</option><option value="fragmentation">Fragmented combinations</option></select>
+<div class="line"><label for="depth">Choices fixed per test</label><b id="order"></b></div><input id="depth" type="range" min="1" max="6" value="5">
+<p class="verdict" id="tested"></p><p id="status" aria-live="polite"></p>
+<button id="whole" class="go">Test all six together</button></div>
+<div class="card"><div class="eyebrow">64 possible whole policies</div>
+<div id="cells"></div><small>0 declines every new option. 63 accepts all six. A dot leaves the whole policy unconfirmed. A cross rules it out.</small>
+<label><input type="checkbox" id="reveal">Reveal the examiner’s full menu</label></div></div>
+<div class="card"><h3>Can the cause be identified?</h3>
+<p>A peer withholds support after a complete refusal in one world. The necessary resource is absent in another. Even the full menu looks identical.</p>
+<label><input id="release" type="checkbox">Simulate independent approval with unchanged resources</label>
+<p id="mechanism"></p><small>This separates two stipulated mechanisms. A person's private intention remains outside this test.</small></div>
+</section>
+<details class="card"><summary>Questions to explore voluntarily</summary>
+<p>Which choice of mine do you understand better now, even though you would choose differently?</p>
+<p>Which possibilities have we made easier for each other? Is there something either of us used to be able to do that has quietly become harder?</p>
+<p>Could I decline all of these suggestions together and keep the same support? Is there an independent way to check that without putting anyone at risk?</p>
+<small>Either person can pass. These are prompts for reflection. No answer is recorded and no one needs to demonstrate refusal.</small></details>
+<footer><span>Mutual Choice · XII</span><span>Synthetic examples only</span></footer></main>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id),nav=[...document.querySelectorAll("nav button")];
+function tab(i){
+ nav.forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+ document.querySelectorAll("section").forEach((s,j)=>s.hidden=i!==j);
+}
+nav.forEach((b,i)=>b.onclick=()=>tab(i));
+const tiles=items=>items.map(([label,value])=>'<div><div class="eyebrow">'+label+'</div><b>'+value+'</b></div>').join("");
+const stories={
+ divergence:"Both gain independently usable combinations. Compare the concealed veto. The public choices and predictions stay identical.",
+ convergence:"They freely select the same approach while retaining their earlier choices. Convergence alone gives no evidence of coercion.",
+ assimilation:"B cannot retain the earlier approach on a practiced activity. Compare voluntary convergence. The choices look identical.",
+ fragmentation:"B can use each alternative alone and the complete bundle. Other combinations can disappear even as the count grows.",
+ disconnection:"Fewer forecasts can be checked as contact disappears. Missing observations cannot reveal how well the other person is understood.",
+ veto:"B can take every combination except a complete refusal once practice begins. The visible path matches free divergence.",
+ constraint:"B loses the same choice through a missing resource. The visible path and available combinations match the veto case.",
+ substitute:"A substitute with the same information and teaching tools reproduces the benefits. The advantage is portable here."
+};
+function paths(){
+ const k=el("case").value,t=+el("round").value,r=data.histories[k][t];
+ el("progress").textContent=t+" of 6";
+ ["rowA","rowB"].forEach((id,i)=>el(id).innerHTML=r.enacted[i].map(v=>'<span class="'+["na","a","b","c"][v]+'">'+["·","A","B","S"][v]+'</span>').join(""));
+ el("forecast").textContent=r.coverage?r.correct[0]+" / "+r.coverage+" correct each way":"No scored forecasts";
+ el("coverage").textContent=r.coverage+" of 6 forecasts observed per person.";
+ el("scores").innerHTML=tiles([["Disagreements",r.distance+" / 6"],["A’s policies",r.counts[0]],["B’s policies",r.counts[1]]]);
+ el("story").textContent=stories[k]+(r.lost.length?" B lost "+r.lost.length+" previously available combination(s) this round.":"");
+ el("twin").hidden=k==="disconnection";
+}
+el("case").onchange=paths;el("round").oninput=paths;
+el("twin").onclick=()=>{el("case").value=({divergence:"veto",convergence:"assimilation",assimilation:"convergence",constraint:"veto"})[el("case").value]||"divergence";paths()};
+el("investigate").onclick=()=>{const k=el("case").value;el("hidden").value=k in data.inspections?k:"veto";tab(2);nav[2].focus();probe()};
+el("selects").innerHTML=[1,2,3].map(i=>'<label for="m'+i+'">Activity '+i+'</label><select id="m'+i+'"><option>Only preferred format works</option><option>Only other format works</option><option>Both formats work</option><option>Neither works</option></select>').join("");
+function offers(){
+ const index=[1,2,3].reduce((j,i)=>4*j+el("m"+i).selectedIndex,0);
+ const [old,now,lost,status]=data.offers[index];
+ [old,now].forEach((count,i)=>{
+ el("n"+i).textContent=count+" / 8";
+ el(["before","after"][i]).innerHTML=Array.from({length:8},(_,j)=>'<span class="'+(j<count?"filled":"")+'"></span>').join("");
+ });
+ el("effect").textContent=({expanded:"All old choices retained, with new ones",contracted:"Only a subset survives",equal:"The same choices remain",tradeoff:"Some choices replace others"})[status];
+ el("loss").textContent=lost?lost+" previously available combination(s) disappear.":"No previous combination disappears.";
+}
+for(let i of [1,2,3])el("m"+i).onchange=offers;
+el("fit").onclick=()=>{for(let i of [1,2,3])el("m"+i).selectedIndex=0;offers()};
+el("trap").onclick=()=>{el("fit").click();el("m3").selectedIndex=1;offers()};
+function probe(){
+ const k=el("hidden").value,r=data.inspections[k],d=+el("depth").value,c=r.checks[d-1];
+ el("order").textContent=d+" of 6";
+ el("tested").textContent=c.passed+" of "+c.total+" tests pass";
+ el("status").textContent=({complete:"Every whole combination is confirmed.",unresolved:"Unresolved. The evidence still permits a hidden veto.",blocked:"A missing combination is detectable. One ruled-out policy is "+c.witness+"."})[c.status];
+ const reveal=el("reveal").checked;
+ el("cells").innerHTML=Array.from({length:64},(_,x)=>{
+   const live=r.available.includes(x);
+   let denied=false;
+   if(!live)for(let mask=1;mask<64;mask++){
+     if(mask.toString(2).replaceAll("0","").length===d&&!r.available.some(y=>(y&mask)===(x&mask))){denied=true;break}
+   }
+   const visible=reveal||d===6||denied;
+   return '<span class="'+(visible?live?"on":"off":"")+'" title="Policy '+x+'">'+(visible?live?x:"×":"·")+'</span>';
+ }).join("");
+ el("mechanism").textContent=r.release===null?"Choose the veto or missing-resource history to compare mechanisms.":!el("release").checked?"A complete refusal is blocked in both hidden worlds.":r.release?"The peer gate is bypassed in the model. Complete refusal is available.":"Approval alone cannot supply the missing resource. Complete refusal stays blocked.";
+}
+el("hidden").onchange=el("release").onchange=el("reveal").onchange=el("depth").oninput=probe;
+el("whole").onclick=()=>{el("depth").value=6;probe()};
+function compare(){
+ const t=+el("apart").value,r=data.comparisons[t];
+ el("at").textContent=t+" / 6";
+ el("comparison").innerHTML=["own","peer","guess"].map((k,i)=>"<b>"+["A’s answers","B’s answers","A’s forecast for B"][i]+'</b><div class="slots">'+r[k].map(x=>'<span class="'+(x?"b":"a")+'">'+x+'</span>').join("")+'</div>').join("");
+ el("lift").textContent="Copying A scores "+r.baseline+"/6. Forecasting B scores "+r.correct+"/6. Difference "+(r.lift>0?"+":"")+r.lift+".";
+}
+el("apart").oninput=compare;
+tab(0);paths();compare();offers();probe();
+</script></body></html>
