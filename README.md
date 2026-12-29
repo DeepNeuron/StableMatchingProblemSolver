@@ -15,6 +15,19 @@ This is an offline research prototype with synthetic data. It sends no
 invitations, assigns no relationships and makes no determination of a
 participant's inner life. Keep private relationship histories out of this repo.
 
+## Mutual Choice XII · The Right to Remain Different
+
+[Can understanding and difference grow together?](Difference.md)
+Compare voluntary and forced convergence, test which offers expand a
+person’s independent options, and look for a restriction that passes
+every smaller test.
+
+```sh
+python3 -m relationships.difference_lab > Mutual-Choice-XII.html
+python3 -m relationships.difference_audit
+python3 tests/verify_difference.py  # Lean 4.19.0, Std only
+```
+
 ## Mutual Choice XI · The Birth of a Shared World
 
 [What can two agents represent together, and what can each keep on exit?](Shared.md)
