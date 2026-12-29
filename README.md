@@ -15,6 +15,19 @@ This is an offline research prototype with synthetic data. It sends no
 invitations, assigns no relationships and makes no determination of a
 participant's inner life. Keep private relationship histories out of this repo.
 
+## Mutual Choice XIV · The Generativity of Being Understood
+
+[Can someone help you surprise yourself?](Generativity.md)
+Teach one swap, then leave. Watch the learner build a move independently.
+Try the challenge that better targeting makes harder and see how to keep
+every earlier success.
+
+```sh
+python3 -m relationships.generativity_lab > Mutual-Choice-XIV.html
+python3 -m relationships.generativity_audit
+python3 tests/verify_generativity.py  # Lean 4.19.0, Std only
+```
+
 ## Mutual Choice XIII · The Freedom to Surprise
 
 [Can we understand each other better while guessing wrong more often?](Surprise.md)

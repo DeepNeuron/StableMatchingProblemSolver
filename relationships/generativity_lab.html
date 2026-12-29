@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mutual Choice XIV · The Generativity of Being Understood</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#22233b;--paper:#f6f3eb;--accent:#b04227;--green:#166556;--line:#dcd7cb}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:28px 28px 60px}h1,h2,p{margin:0}h1,h2,.value{font:normal clamp(34px,5.1vw,58px)/1.04 Georgia,serif;letter-spacing:-.04em}
+h1{margin:24px 0 15px}h2{font-size:32px;margin:12px 0}em{color:var(--accent)}.intro{max-width:690px;font-size:17px}
+.eyebrow,small,legend{font:bold 11px/1.5 system-ui;letter-spacing:.12em;text-transform:uppercase}
+header,.row,.tools,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:15px}header span:last-child{color:var(--green)}
+button,select{border:1px solid #bab5ae;background:transparent;font:inherit;font-weight:600;color:inherit;padding:9px 15px;border-radius:9px;cursor:pointer}
+button:hover{border-color:var(--accent)}button[aria-pressed=true],.primary{background:var(--ink);color:white;border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}nav{margin:24px 0 16px;gap:7px}nav button{font-size:14px}
+.panel{display:grid;grid-template-columns:1fr 1.08fr;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fffdf8;margin:12px 0 24px}
+.stage{background:#22233b;color:white;display:grid;justify-items:center;align-content:center;padding:20px 8px;gap:12px}
+svg{display:block;width:100%;max-width:340px;height:auto}svg text{font-family:system-ui;font-weight:600;text-anchor:middle;dominant-baseline:central}
+.key{display:flex;gap:15px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:13px}
+.key span:before{content:'';display:inline-block;background:var(--c);width:15px;height:5px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.detail{padding:26px;display:flex;flex-direction:column;gap:15px}label{font-size:13px;font-weight:600}
+select{margin-top:4px;display:block;background:#fffdf8;width:100%}.tools label{flex:1;min-width:100px}
+.note{font-size:14px;color:#5b5862}.result{padding:14px;border-radius:10px;background:#e5f2eb;color:var(--green)}
+.miss{background:#fbe8db;color:#96361a}.card{background:#fffdf8;border:1px solid var(--line);border-radius:15px;padding:18px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}
+.value{display:block;margin:7px 0;color:var(--green);font-size:38px}
+#map{display:grid;grid-template-columns:20px repeat(6,1fr);gap:5px;width:min(92%,340px);align-items:center;text-align:center;font-size:13px}
+#map button{padding:0;aspect-ratio:1;border:1px solid #ffffff34;background:#393954;color:#dedee9;border-radius:6px;font-size:17px}
+#map button.both{background:#7c72bf;color:white}#map button.gain{background:#89e5c2;color:#13253c}#map button.loss{background:#ff976f;color:#13253c}
+#map button.selected{outline:2px solid white;outline-offset:1px}
+footer{border-top:1px solid var(--line);padding-top:13px;margin-top:24px}
+[hidden]{display:none!important}button:focus-visible,select:focus-visible{outline:3px solid #da6a37;outline-offset:2px}
+@media(max-width:720px){main{padding:20px 14px}.panel{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.detail{padding:18px}.stage{padding:17px 6px}svg{max-width:274px}nav button{flex:auto;padding:9px}.intro{font-size:15px}.card{padding:14px}.value{font-size:31px}h2{font-size:27px}header{gap:4px}}
+</style>
+<main>
+<header class="eyebrow"><span>Mutual Choice &nbsp; / &nbsp; XIV</span><span>Offline experiment · 06 tiles</span></header>
+<h1>The Generativity of<br><em>Being Understood</em></h1>
+<p class="intro">You know one swap. A partner can teach you one more, then leaves. Can you exchange two tiles separated by a third while putting every other tile back?</p>
+<nav aria-label="Experiments"><button aria-pressed="true">01 &nbsp; Discover a move</button><button aria-pressed="false">02 &nbsp; Test the odds</button></nav>
+<div id="puzzle" class="panel">
+ <div class="stage">
+  <small id="round"></small><svg id="ring" viewBox="0 0 340 324" role="img" aria-label="Six tiles in a ring"></svg>
+  <div class="key"><span style="--c:#89e5c2">Already known</span><span style="--c:#ff976f">Lesson</span></div>
+ </div>
+ <div class="detail">
+  <div class="tools"><label>Your swap<select id="own"></select></label><label>Lottery lesson<select id="draw"></select></label></div>
+  <label>Teaching strategy<select id="policy"><option>Use the lottery</option><option selected>Always teach clockwise</option><option>Keep useful offers</option></select></label>
+  <div><small id="lesson"></small><h2 id="title"></h2><p id="explain"></p></div>
+  <div class="row"><button class="primary" id="next">Next move</button><button id="back">Reset</button><button id="decline" aria-pressed="false">Decline</button></div>
+  <div class="result" aria-live="polite" id="status"></div>
+  <p class="note">Positions stay fixed. Letters move. The learner searches every sequence up to three moves long. The partner never gives the sequence.</p>
+ </div>
+</div>
+<section id="odds" hidden>
+ <h2>What if you know how the lesson is chosen?</h2>
+ <p>Predict your chances before the draw. After the lesson, one of six possible exchanges is requested at random. You must solve that particular challenge alone.</p>
+ <div class="cards" id="rates"></div>
+ <div class="panel">
+  <div class="stage">
+   <small>Column · challenge starting position</small>
+   <div id="map"></div>
+   <small>Row · lottery edge starting position</small>
+   <div class="key"><b style="color:#89e5c2">+ Gain</b><b style="color:#ff976f">− Loss</b><b style="color:#c9bbff">= Both win</b> · Both miss</div>
+  </div>
+  <div class="detail">
+   <label>Compare with the lottery<select id="compare"><option value="1">Always teach clockwise</option><option value="2">Keep useful offers</option></select></label>
+   <div><small id="base"></small><h2 id="totals"></h2><p class="note">Select any square to inspect the same draw under both policies. The learner accepts the lesson in this experiment.</p></div>
+   <div class="result" id="pair" aria-live="polite"></div>
+   <button id="loss">Inspect the lost case</button>
+  </div>
+ </div>
+ <p id="interpret"></p>
+</section>
+<footer class="note">A synthetic experiment about transferable skills and forecasts. A rare success cannot establish an inner feeling, freedom of choice or the value of a relationship.</footer>
+</main>
+<script>
+const cases=/*CASES*/null, $=id=>document.getElementById(id);
+const buttons=[...document.querySelectorAll("nav button")], range=[0,1,2,3,4,5];
+const slot=x=>(x+6)%6+1, edge=x=>slot(x)+" ↔ "+slot(x+1), target=x=>slot(x)+" ↔ "+slot(x+2);
+const option=(val,txt)=>new Option(txt,val);
+for(let i of range){$("own").add(option(i,edge(i)));$("draw").add(option((i+5)%6,edge(i)))}
+$("draw").value=4;
+let step=0, declined=false, pick=null;
+const own=()=>Number($("own").value);
+function point(i,r=118){let t=Math.PI*i/3;return [170+r*Math.sin(t),162-r*Math.cos(t)]}
+function ring(board,i,j,k){
+ let s="",xy=range.map(n=>point(n));
+ for(let n of range){
+  let [x,y]=xy[n],[a,b]=xy[(n+1)%6],color=n===i?"#89e5c2":n===j?"#ff976f":"#51516b";
+  s+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+color+'" stroke-width="'+(n===i||n===j?8:3)+'"/>';
+ }
+ for(let n of range){
+  let [x,y]=xy[n],[a,b]=point(n,151),goal=k!==null&&(n===k||n===(k+2)%6);
+  s+='<circle cx="'+x+'" cy="'+y+'" r="24" fill="'+(goal?'#ffdfaf':'#f6f3eb')+'"/><text x="'+x+'" y="'+y+'" font-size="23" fill="#22233b">'+board[n]+'</text><text x="'+a+'" y="'+b+'" font-size="13" fill="#dedee9">'+(n+1)+'</text>';
+ }
+ $("ring").innerHTML=s+'<text x="170" y="151" fill="#bebed1" font-size="11">GOAL</text><text x="170" y="177" fill="#fff" font-size="21">'+(k===null?"—":target(k))+'</text>';
+ $("ring").setAttribute("aria-label","Clockwise from position one, "+board.join(", "));
+}
+function show(){
+ let i=own(),a=cases[i+"/"+$("draw").value][$("policy").selectedIndex];
+ let k=declined?null:a.target,win=k!==null,j=a.offer;
+ ring(a.boards[step],i,declined?null:j,k);
+ $("round").textContent="After exit   /   Step "+step+" of "+(win?3:0);
+ $("lesson").textContent=declined?"No lesson accepted":"Lesson offered · "+edge(j);
+ $("title").textContent=declined?"Your original move stays.":win?"Exchange "+target(k):"No new exchange";
+ $("explain").textContent=declined?"You can stop without losing your own swap.":win?"Watch the tile in the middle return to its starting position.":i===j?"The offer repeats what you can already do.":"The swaps have no shared position. Repeating them can never bridge the gap.";
+ $("next").disabled=!win||step===3;
+ $("next").textContent=win&&step<3?"Swap "+edge(a.word[step]):"Next move";
+ $("back").disabled=step===0;
+ $("decline").textContent=declined?"Accept":"Decline";
+ $("decline").setAttribute("aria-pressed",String(declined));
+ $("status").className="result"+(win?"":" miss");
+ $("status").textContent=!win?"You keep the option to do nothing.":step===3?"Solved. The same sequence works on all 720 label orders.":step===0?"A three-move solution exists. Try the first swap.":"Moves so far · "+a.word.slice(0,step).map(edge).join("  /  ");
+}
+function reset(){step=0;show()}
+for(let id of ["own","draw","policy"])$(id).onchange=()=>{pick=null;reset()};
+$("next").onclick=()=>{step++;show()};$("back").onclick=reset;
+$("decline").onclick=()=>{declined=!declined;reset()};
+function compare(){
+ let i=own(),arm=+$("compare").value,rows=[],counts=[0,0,0],plus=0,minus=0;
+ for(let j of range)for(let k of range){
+  let a=cases[i+"/"+((j+5)%6)],w=a.map((v,b)=>{counts[b]+=Number(v.target===k);return v.target===k});
+  let kind=w[0]?(w[arm]?"both":"loss"):(w[arm]?"gain":"miss");
+  plus+=Number(kind==="gain");minus+=Number(kind==="loss");
+  rows.push({a,j,k,kind});
+ }
+ let lost=rows.findIndex(r=>r.kind==="loss");
+ if(pick===null)pick=lost<0?rows.findIndex(r=>r.kind==="gain"):lost;
+ $("rates").innerHTML=["Lottery","Clockwise","Keep useful offers"].map((t,b)=>'<div class="card"><small>'+t+'</small><span class="value">'+counts[b]+' / 36</span>Forecast and success rate · '+(100*counts[b]/36).toFixed(1)+'%</div>').join("");
+ $("base").textContent="Starting swap · "+edge(i);
+ $("totals").textContent=plus+" gains, "+minus+(minus===1?" loss":" losses");
+ $("map").innerHTML='<span></span>'+range.map(k=>'<b>'+(k+1)+'</b>').join("");
+ rows.forEach(({j,k,kind},n)=>{
+  if(!k)$("map").insertAdjacentHTML("beforeend","<b>"+(j+1)+"</b>");
+  let b=document.createElement("button");
+  b.className=kind+(n===pick?" selected":"");b.textContent={gain:"+",loss:"−",both:"=",miss:"·"}[kind];
+  b.setAttribute("aria-label","Lesson "+edge(j)+", challenge "+target(k)+", "+kind);
+  b.onclick=()=>{pick=n;compare();$("map").querySelectorAll("button")[n].focus({preventScroll:true})};$("map").append(b)
+ });
+ let {a,j,k,kind}=rows[pick];
+ $("pair").className="result"+(kind==="loss"?" miss":"");
+ $("pair").innerHTML="<b>Challenge "+target(k)+"</b><br>Lottery teaches "+edge(j)+" · "+(a[0].target===k?"solved":"missed")+"<br>Alternative teaches "+edge(a[arm].offer)+" · "+(a[arm].target===k?"solved":"missed");
+ $("loss").hidden=lost<0;$("loss").onclick=()=>{pick=lost;compare()};
+ $("interpret").textContent=arm===1?"Always teaching clockwise specializes the learner. A previously solvable challenge on the other side becomes impossible. Switch strategies to see a repair.":"Keep either useful lesson. Redirect the four unhelpful draws evenly between the two neighbors. Every lottery success survives, even if the challenge distribution changes.";
+}
+$("compare").onchange=compare;
+buttons.forEach((b,n)=>b.onclick=()=>{buttons.forEach((el,j)=>el.setAttribute("aria-pressed",String(j===n)));$("odds").hidden=!n;$("puzzle").hidden=!!n;if(n)compare()});
+show();
+</script></html>
