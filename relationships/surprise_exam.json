@@ -1,0 +1,20 @@
+{
+  "version": "mutual-choice-xiii.1",
+  "claim": "Better estimates of the same next-action law can coexist with lower optimal exact prediction, an intact opportunity to decline and pathwise protection of both agents' commitments.",
+  "trajectory": {
+    "contexts": 6,
+    "directions": "Both separately. Fixed context weights, private modes 0..3, public actions 0/1. Stable response table [0,1,b,b]. One voluntary demonstration in mode 2 per learned context. Transfer on mode 3. Before evidence use equal prior weight on both b values.",
+    "mode_counts": [[13,1,1,1],[4,4,4,4]],
+    "intervention": "Cross learned vs frozen models with concentrated vs varied private modes at fixed b. Fresh independent draws, public schedule of mode weights. Compare true and forecast probabilities in sixteenths.",
+    "scores": ["expected Brier loss", "excess Brier loss over the true law", "optimal top-one success", "forecaster top-one success with zero at ties", "held-out conditional accuracy with explicit coverage"]
+  },
+  "forecast_audit": "Enumerate every ordered pair of (true count, forecast count) from 0..16. Compare direct outcome scoring against the decomposition. Count lower regret with lower oracle success, stratify by raw loss. Test fixed-law and extra-information controls.",
+  "stability": {
+    "rule": "Per-person reserve starts full, previous joint activity off. Net two recovery units per round, one cost for own active action plus that person's startup burden on a transition into both active. Cap at initial capacity. Negative balance is a violation. Both actions always admitted.",
+    "capacities": [0,1,2,3,4,5,6,7,8],
+    "startup_costs": [0,1,2,3,4,5,6],
+    "audit": "Derive all-horizon boundary. Compare exact reachable-state search with an independent finite-state or path argument, check shortest failure paths and asymmetric exposure. No averaging across participants."
+  },
+  "controls": ["matched public coin", "concealed external controller", "same law with one fragile reserve", "fixed mode weights", "unobserved private mode vs disclosed cue", "withdrawal, stale permission, missing observations, refusal and independent exit"],
+  "limits": "Synthetic task-specific prediction, no inference of motive, mental state, real-world welfare or consent. A surprising outcome alone never authorizes a probe."
+}

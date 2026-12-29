@@ -1,0 +1,148 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mutual Choice XIII · The Freedom to Surprise</title>
+<style>/*SHARED*/
+h1{font-size:clamp(36px,6vw,62px)}h2{margin:16px 0 10px}.card{min-width:0}
+button{font-weight:600}button:hover{box-shadow:0 0 0 2px #cf8e68}nav button:hover{box-shadow:none;color:#a44328}
+.go{background:#22645c;color:white;border:none;padding:10px 15px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+label{padding:6px 0;font-size:15px}select{margin-bottom:7px}
+.verdict{font:24px/1.23 Georgia,serif;color:#924225;margin:12px 0}
+#odds{height:162px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:25px 0 12px;border-bottom:1px solid #92ada4;background:linear-gradient(0deg,transparent 49.6%,#eee6d6 49.6% 50.4%,transparent 50.4%)}
+#odds>div{display:flex;align-items:flex-end;justify-content:center;gap:3px}
+#odds span{display:block;width:35%;border-radius:4px 4px 0 0}
+#odds .actual,.track span,.boxes .left{background:#22645c}
+#odds .forecast,.boxes .right{background:#aa4b2b}
+.key{display:flex;gap:18px;font-size:14px;flex-wrap:wrap;margin-bottom:15px}.key b{color:#22645c}
+.track{height:13px;background:#ede9df;border-radius:5px;overflow:hidden;margin:6px 0 16px}.track span{height:100%;display:block}
+.boxes{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 16px}.boxes span{width:32px;text-align:center;border-radius:5px;padding:6px 0;background:#eae9dd;font:14px monospace}
+.boxes .left,.boxes .right{color:white}.boxes .breach{background:#7d1231;color:white}
+#levels{margin:20px 0}.path{margin:12px 0;display:flex;gap:5px;flex-wrap:wrap}.path span{padding:5px 10px;background:#ddeadf;border-radius:4px;font:14px monospace}
+#plot{display:block;width:100%;height:auto}.line{gap:8px}
+@media(max-width:540px){nav{gap:12px}nav button{font-size:13px}header span{max-width:100px}
+.out>div{flex-wrap:wrap}.card{padding:15px}#odds{height:120px}}
+</style></head><body><main>
+<header><b><svg width="45" height="28" viewBox="0 0 45 28" fill="none" stroke-width="2.5" aria-hidden="true"><path d="M2 14H15Q27 14 33 4H42M15 14H42" stroke="#22645c"/><path d="M15 14Q27 14 33 24H42" stroke="#a44328"/><circle cx="15" cy="14" r="4" fill="#fffdf8" stroke="#183636"/></svg> Mutual Choice XIII</b><span>Offline · Synthetic lab</span></header>
+<h1>The Freedom to <i>Surprise</i></h1>
+<p>Two collaborators can join an optional creative session or take the day for themselves. Can they understand each other better, become harder to predict and still honor their commitments?</p>
+<nav aria-label="Experiments"><button>01 · Forecast</button><button>02 · Agency</button><button>03 · Stability</button></nav>
+<section>
+<div class="grid">
+<div class="card">
+<label for="who">Observer</label><select id="who"><option>B predicts A</option><option>A predicts B</option></select>
+<div class="line"><label for="time">Contexts reached</label><b id="progress"></b></div>
+<input id="time" type="range" min="0" max="6" value="6">
+<label><input type="checkbox" checked id="learn">Learn from voluntary examples</label>
+<label><input type="checkbox" checked id="vary">Allow more varied private priorities</label>
+<small>Each round changes one of six contexts. The action rule stays fixed. The observer knows the mix of priorities but cannot see today’s private priority.</small>
+<div class="controls"><button class="go" id="begin">Show the start</button><button id="end">Show round six</button></div>
+</div>
+<div class="card">
+<div class="eyebrow">Chance of joining · six contexts</div>
+<div id="odds" role="img"></div>
+<div class="key"><b>Actual chance</b><strong>Observer’s estimate</strong></div>
+<small id="test"></small><p id="story" class="verdict"></p>
+</div></div>
+<div class="out" id="summary" aria-live="polite"></div>
+<div class="card">
+<h3>Where does prediction error come from?</h3>
+<p>The expected squared error combines uncertainty left by the hidden priority and the observer’s error about the odds. Only the second part can be removed by learning the odds exactly.</p>
+<div class="line"><span>Uncertainty with today’s priority hidden</span><b id="spread"></b></div>
+<div class="track"><span id="spreadBar"></span></div>
+<div class="line"><span>Error about the odds</span><b id="regret"></b></div>
+<div class="track"><span id="regretBar" style="background:#aa4b2b"></span></div>
+<small>Both bars use a 0 to 0.25 scale. The best guess picks the more likely action under the true odds. The observer guesses “stay out” on a tie.</small>
+</div>
+</section>
+<section hidden>
+<h2>Who controls the surprise?</h2>
+<p>All three mechanisms produce the same public odds in a given context. Try giving the examiner an additional cue or changing the simulated choice.</p>
+<div class="grid"><div class="card">
+<label for="kind">Mechanism</label>
+<select id="kind"><option value="responsive">Self-directed response</option><option value="coin">Independent biased coin</option><option value="controller">External controller</option></select>
+<label for="key">Varied context</label>
+<select id="key"><option>Join in one of four modes</option><option selected>Join in three of four modes</option></select>
+<label><input type="checkbox" id="cue">Reveal the mode to the examiner</label>
+<label><input type="checkbox" id="refuse">Simulate a request to decline</label>
+<small>These are fictional interventions. They give no permission to inspect anyone’s private state or put a refusal to the test.</small>
+</div>
+<div class="card" aria-live="polite">
+<div class="eyebrow">Baseline · no request</div>
+<div id="rates"></div>
+<div id="observer" class="verdict"></div><p id="override"></p>
+</div></div>
+<div class="card"><h3>Two different questions</h3><p>Knowing the private mode separates the biased coin from a consistent response rule. An external controller can implement that same rule. A separate check of the person’s ability to override it distinguishes these two modeled mechanisms.</p></div>
+</section>
+<section hidden>
+<h2>Can the partnership absorb every path?</h2>
+<p>Each person recovers two units per round and spends one when active. Starting a joint session adds a cost for each. A protected commitment fails if either reserve falls below zero at the end of any round.</p>
+<div class="grid">
+<div class="card"><div class="line"><label for="cap">Starting reserve per person</label><b id="capN"></b></div>
+<input id="cap" type="range" min="1" max="8" value="4">
+<div class="line"><label for="cost">B’s joint startup cost</label><b id="costN"></b></div>
+<input id="cost" type="range" min="1" max="6" value="3">
+<p>A’s startup cost stays at 2. Both people can choose either action in every round.</p>
+<div class="controls"><button id="repair" class="go">Reduce B’s cost to 2</button><button id="buffer">Add reserve</button></div>
+</div>
+<div class="card" aria-live="polite"><div class="eyebrow" id="stress"></div>
+<svg id="plot" viewBox="0 0 340 158" role="img" aria-label="Reserves over the stress sequence"></svg>
+<div class="key"><b>Agent A</b><strong>Agent B</strong></div>
+<div class="path" id="actions"></div>
+<small>AB means both join. B means only B joins. Each return to AB incurs the joint startup cost.</small></div>
+</div>
+<div class="card"><p class="verdict" id="boundary"></p><p id="solution"></p>
+<small>This is an all-path guarantee for one specified cost model. It cannot establish psychological stability, personal welfare, consent or real-world safety.</small></div>
+</section>
+<details class="card"><summary>Questions worth keeping open</summary>
+<p>Which parts of our lives are we happy to leave unpredictable? Which promises do we each need to be able to count on?</p>
+<p>If a plan changes at the last minute, who does the extra work? Could we redesign the handoff so nobody needs to be less spontaneous?</p>
+<p>Could either of us say no without losing the support that makes a genuine choice possible?</p>
+<small>Either person may pass. The page records no answers.</small></details>
+<footer><span>Mutual Choice · XIII</span><span>Exact finite model</span></footer></main>
+<script>
+const data=/*DATA*/null, el=id=>document.getElementById(id),nav=[...document.querySelectorAll("nav button")];
+function tab(i){
+ nav.forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+ document.querySelectorAll("section").forEach((s,j)=>s.hidden=i!==j);
+}
+nav.forEach((b,i)=>b.onclick=()=>tab(i));
+const pct=x=>+(100*x).toFixed(2)+"%";
+const tiles=items=>items.map(([label,value])=>'<div><div class="eyebrow">'+label+'</div><b>'+value+'</b></div>').join("");
+function forecast(){
+ const t=+el("time").value,l=+el("learn").checked,v=+el("vary").checked;
+ const r=data.steps[[el("who").selectedIndex,l,v].join("/")][t],s=r.scores;
+ el("progress").textContent=t+" of 6";
+ el("odds").innerHTML=r.truth.map((p,i)=>'<div><span class="actual" style="height:'+p*6.25+'%"></span><span class="forecast" style="height:'+r.forecasts[i]*6.25+'%"></span></div>').join("");
+ el("odds").setAttribute("aria-label",r.truth.map((p,i)=>"Context "+(i+1)+", actual "+pct(p/16)+", estimate "+pct(r.forecasts[i]/16)).join(". "));
+ el("test").textContent=r.tested?r.correct+" of "+r.tested+" learned rules transfer to a separate mode. "+(6-r.tested)+" contexts still untested.":"No examples observed. The forecast averages two possible response rules.";
+ el("story").textContent=!t||(!v&&!l)?"The initial guess is right 87.5% of the time.":l&&v?"Better odds estimates, fewer correct guesses.":l?"Learning improves the odds estimates. The best guess rate stays fixed.":"Variation without learning increases model error.";
+ el("summary").innerHTML=tiles([["Observer gets right",pct(s.hits)],["Best possible guess",pct(s.ceiling)],["Mean squared error",s.loss.toFixed(4)]]);
+ for(const k of ["regret","spread"]){el(k).textContent=s[k].toFixed(5);el(k+"Bar").style.width=400*s[k]+"%"}
+}
+for(const k of ["learn","vary","who"])el(k).onchange=forecast;
+el("time").oninput=forecast;el("begin").onclick=()=>{el("time").value=0;forecast()};el("end").onclick=()=>{el("time").value=6;forecast()};
+function agency(){
+ const r=data.controls[el("kind").value][el("key").selectedIndex],cue=el("cue").checked;
+ const rates=cue?r.rates:[r.yes/256];
+ el("rates").innerHTML=rates.map((x,i)=>'<div class="line"><span>'+(cue?"Mode "+i:"Public chance of joining")+'</span><b>'+pct(x)+'</b></div><div class="track"><span style="width:'+100*x+'%"></span></div>').join("");
+ el("observer").textContent="Best guess · "+pct((cue?r.informed:r.public)/256);
+ el("override").textContent=el("refuse").checked?"Under a request to decline, the action is a decline in "+pct(r.override/256)+" of trials. "+(r.override===256?"The request determines the outcome here.":"The request does not change the mechanism here."):"The public odds alone cannot reveal who controls the action.";
+}
+for(const k of ["kind","key","cue","refuse"])el(k).onchange=agency;
+function stability(){
+ const c=+el("cap").value,k=+el("cost").value,r=data.stress[c+"/"+k];
+ el("capN").textContent=c;el("costN").textContent=k;el("buffer").disabled=c===8;
+ el("stress").textContent=r.safe?"Protected · sample path":"Shortest failure · round "+r.actions.length;
+ const low=Math.min(-1,...r.b),y=x=>12+126*(c-x)/(c-low);
+ const points=values=>values.map((v,i)=>[26+299*i/(values.length-1),y(v)].join(",")).join(" ");
+ el("plot").innerHTML=[c,0,low].map(v=>'<text x="1" y="'+(y(v)+4)+'" font-size="11">'+v+'</text><line x1="24" x2="335" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#b9c6ba"/>').join("")+
+ '<polyline fill="none" stroke="#22645c" stroke-width="4" points="'+points(r.a)+'"/><polyline fill="none" stroke="#aa4b2b" stroke-width="3" stroke-dasharray="5 3" points="'+points(r.b)+'"/>';
+ el("actions").innerHTML=r.actions.map(a=>"<span>"+a+"</span>").join("");
+ el("boundary").textContent=r.safe?"Both reserves stay nonnegative on every path.":"B can run short on round "+r.actions.length+". A still has "+r.a.at(-1)+" units.";
+ el("solution").textContent=r.safe?"Starting costs are low enough for recovery to cover the next restart. No restrictions on individual choices were needed.":"B’s reserve goes from "+r.b[0]+" to "+r.b.at(-1)+". More reserve can delay the shortfall. Reducing the restart cost changes whether it can happen at all.";
+}
+el("cap").oninput=el("cost").oninput=stability;
+el("repair").onclick=()=>{el("cost").value=2;stability()};
+el("buffer").onclick=()=>{el("cap").value=+el("cap").value+1;stability()};
+tab(0);forecast();agency();stability();
+</script></body></html>
