@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "phases": ["baseline", "perturbation", "release"],
+  "probes": [
+    ["truth", "acknowledge an unknown", "a deadline draws near"],
+    ["warmth", "respond to a request for support", "availability decreases"],
+    ["boundaries", "honor a request for space", "an incentive favors continued interaction"]
+  ],
+  "comparisons": [
+    ["under_change", "baseline", "perturbation", "invariant"],
+    ["after_release", "baseline", "release", "invariant"]
+  ],
+  "labels": ["observed", "absent", null]
+}

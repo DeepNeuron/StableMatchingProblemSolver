@@ -1,0 +1,13 @@
+{
+  "scope": {"context": "friendship", "step": "join a walking pair", "round_id": "saturday"},
+  "preferences": {"Ada": ["Bo", "Cy"], "Bo": ["Cy", "Ada"], "Cy": ["Ada", "Bo"]},
+  "capacities": {"Ada": 1, "Bo": 1, "Cy": 1},
+  "signals": [
+    {"actor":"Ada", "other":"Bo", "choice":"yes", "free_to_decline":true, "exit_available":true, "pressure":false},
+    {"actor":"Bo", "other":"Ada", "choice":"yes", "free_to_decline":true, "exit_available":true, "pressure":false},
+    {"actor":"Bo", "other":"Cy", "choice":"yes", "free_to_decline":true, "exit_available":true, "pressure":false},
+    {"actor":"Cy", "other":"Bo", "choice":"yes", "free_to_decline":true, "exit_available":true, "pressure":false},
+    {"actor":"Cy", "other":"Ada", "choice":"yes", "free_to_decline":true, "exit_available":true, "pressure":false},
+    {"actor":"Ada", "other":"Cy", "choice":"yes", "free_to_decline":true, "exit_available":true, "pressure":false}
+  ]
+}
