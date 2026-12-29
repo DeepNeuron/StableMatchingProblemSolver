@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mutual Choice III · The Endogeneity of Desire</title>
+<style>/*SHARED*/
+option{font-size:15px}h2{margin-top:21px}h1{line-height:1.08}.out{grid-template-columns:1fr 1fr 1fr}
+.strip{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:14px 0}.dot{aspect-ratio:1.5;background:#e4e4da;border-radius:4px}
+.both{background:#195d55}.first{background:#d89354}.second{background:#7394af}
+.guide{display:flex;gap:15px;flex-wrap:wrap} .guide span:before{content:"";display:inline-block;background:var(--c);width:10px;height:10px;margin-right:6px}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+td:first-child{width:55%}tr.best{color:#165d53;font-weight:650;background:#e4f0e7}
+h3{margin-top:6px}.card{min-width:0}nav button{padding-inline:1px}select{max-width:100%}
+@media(max-width:650px){.out{grid-template-columns:1fr}nav{gap:8px}nav button{font-size:13px}td,th{font-size:12px;padding:9px 3px}.line{gap:4px}.card{padding:14px}}
+</style></head><body>
+<main><header><b><svg width="42" height="26" viewBox="0 0 42 26" fill="none" stroke-width="2.5" aria-hidden="true"><circle cx="13" cy="13" r="11" stroke="#34766a"/><circle cx="29" cy="13" r="11" stroke="#b34e32"/></svg>Mutual Choice III</b><span>Offline · Synthetic</span></header>
+<h1>Where did the <i>preference</i> come from?</h1>
+<p>All constraints are gone. Someone prefers to stay. What can their choice tell us about the past, and what would it take for both partners to grow?</p>
+<nav aria-label="Experiments"><button aria-pressed="true">01 &nbsp; Origins</button><button aria-pressed="false">02 &nbsp; Mutual growth</button><button aria-pressed="false">03 &nbsp; Forecast</button></nav>
+<section>
+<h2>One present, three possible histories</h2>
+<p>Each person starts at −1 and ends at +1. Positive scores favor staying. The two changes add to the starting score.</p>
+<div class="card"><table><thead><tr><th>History</th><th>Other learning</th><th>Pressure effect</th></tr></thead>
+<tbody><tr><td>No pressure</td><td>+2</td><td>0</td></tr><tr><td>Pressure had no effect</td><td>+2</td><td>0</td></tr>
+<tr><td>Pressure changed the choice</td><td>0</td><td>+2</td></tr></tbody></table>
+<div class="grid"><div><label for="exposure">Evidence of past pressure</label>
+<select id="exposure"><option value="None">Unknown</option><option value="True">Confirmed</option><option value="False">Ruled out</option></select></div>
+<div><label for="without">Score without past pressure</label>
+<select id="without"><option value="None">Unknown</option><option value="-1">−1 · Would prefer to leave</option><option value="0">0 · Indifferent</option><option value="1">+1 · Still prefers to stay</option></select></div></div>
+<small>The second setting reveals a hypothetical alternative history. It cannot generally be read from a person's present feelings.</small></div>
+<div class="out" aria-live="polite"><div><div class="eyebrow">Past exposure</div><b id="past"></b></div><div><div class="eyebrow">Score affected</div><b id="effect"></b></div><div><div class="eyebrow">Preference flipped</div><b id="flip"></b></div></div>
+<small id="count"></small></section>
+<section hidden>
+<h2>What can each partner do afterward?</h2>
+<p>Ari wants to edit audio. Noor wants to analyze survey data. Each has a skill the other wants. Compare independent performance after sharing skills with what each would have achieved alone.</p>
+<div class="grid"><div class="card"><h3>Ari · Editing</h3><label for="ari">What happened?</label><select id="ari"></select><p id="ar"></p></div>
+<div class="card"><h3>Noor · Data analysis</h3><label for="noor">What happened?</label><select id="noor"></select><p id="nr"></p></div></div>
+<div class="out" style="display:block" aria-live="polite"><div class="eyebrow">Reciprocal expansion</div><h3 id="pair"></h3><span>Both must gain their chosen capability, keep previous options and remain able to decline. This limited test cannot certify flourishing.</span></div>
+<h2>Two 50% success rates</h2><p>Across 100 pairs, 50 first partners benefit and 50 second partners benefit. Change which pairs overlap while keeping those rates fixed.</p>
+<div class="card"><label for="overlap">Pairs where both benefit <b id="amount"></b></label><input type="range" min="0" max="50" value="25" id="overlap">
+<div id="dots" class="strip" aria-hidden="true"></div><small class="guide" id="legend"></small></div></section>
+<section hidden>
+<h2>Can we predict mutual growth?</h2>
+<p>We trained on 4,096 invented pairs. The outcome requires both to gain a chosen skill independently with safeguards intact. Lower Brier error is better. Green marks the lowest sampled error in this menu.</p>
+<div class="card"><label for="regime">Holdout environment · 2,048 new pairs each</label>
+<select id="regime"><option value="fresh">Original conditions</option><option value="lineage_shift">Lineage becomes misleading</option><option value="pilot_shift">Pilot becomes misleading</option></select>
+<table><thead><tr><th>Evidence used</th><th>Sample</th><th>Model*</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p id="lesson" aria-live="polite"></p>
+<small>* Expected error for a predictor that knows the original simulator exactly, then keeps its predictions fixed. Lineage means simulated training origin. Interface means skills can transfer across systems. Neither is a human ancestry measure.</small>
+</section>
+<details><summary>How to read these experiments</summary><p>All mechanisms and weights are hypothetical. The two stress tests deliberately reverse one proxy. Nothing here estimates a real person's compatibility, consent, motives or future. The right to change one's mind survives every result.</p></details>
+<footer><span>Relationship lab · 03</span><span>No personal data</span></footer></main>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id), set=(id,v)=>el(id).textContent=v;
+const tabs=[...document.querySelectorAll('nav button')];
+tabs.forEach((b,i)=>b.onclick=()=>{
+ tabs.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));
+ document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j)
+});
+function origin(){
+ const r=data.histories[el('exposure').value+'/'+el('without').value];
+ set('past',r.exposed);set('effect',r.shaped);set('flip',r.flipped);
+ set('count',r.compatible+' compatible parameter settings in the full 250-case panel. Counts describe this panel only. Inconsistent means no modeled history fits.');
+}
+for(const id of ['exposure','without'])el(id).onchange=origin;origin();
+const result={expanded:'Gains a portable skill.','no-additional-goal':'No extra skill beyond the solo outcome.',impaired:'A safeguard failed.',unresolved:'Missing evidence about retention.'};
+function pair(){
+ const [a,b,v]=data.outcomes[el('ari').value+'/'+el('noor').value];
+ set('ar',result[a]);set('nr',result[b]);set('pair',v===null?'Unresolved':v?'Both gained':'Criteria not met');
+}
+for(const id of ['ari','noor']){
+ ['Keeps the new skill','Needs continued help','Loses the right to refuse','Follow-up unavailable','Would learn it alone'].forEach((name,i)=>el(id).add(new Option(name,i)));
+ el(id).onchange=pair;
+}
+pair();
+function joint(){
+ const k=Number(el('overlap').value);set('amount',k+' / 100');
+ const dots=el('dots'),legend=el('legend');dots.replaceChildren();legend.replaceChildren();
+ [[k,'both','Both','#195d55'],[50-k,'first','First only','#d89354'],[50-k,'second','Second only','#7394af'],[k,'','Neither','#e4e4da']].forEach(([n,c,t,color])=>{
+ const label=document.createElement('span');label.style.setProperty('--c',color);label.textContent=t+' '+n;legend.append(label);
+ for(let i=0;i<n;i++){const d=document.createElement('div');d.className='dot '+c;dots.append(d)}
+ })
+}
+el('overlap').oninput=joint;joint();
+const names={base:'Training base rate',H:'History',G:'Training lineage',E:'Time and resources',S:'Transfer interface',K:'Two-way skill fit',HG:'History + lineage',HESK:'History + resources + interface + fit',HGESK:'All before contact',P:'Pilot alone',HESKP:'All except lineage, with pilot',HGESKP:'All with pilot'};
+function scores(){
+ const idx=el('regime').selectedIndex,rows=data.samples[el('regime').value],tb=el('scores');tb.replaceChildren();
+ for(const [k,v] of Object.entries(rows)){
+ const row=tb.insertRow();if(v===Math.min(...Object.values(rows)))row.className='best';
+ for(const val of [names[k],v.toFixed(4),data.exact[k][idx].toFixed(4)])row.insertCell().textContent=val
+ }
+ set('lesson',['The trial adds little here once the other signals are known.','A shared training origin now points the wrong way. Lineage alone performs worse than the base rate.','The trial now points the wrong way. Compare the models with and without pilot behavior.'][idx])
+}
+el('regime').onchange=scores;scores();
+</script></body></html>

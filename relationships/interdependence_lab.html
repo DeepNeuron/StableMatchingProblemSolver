@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mutual Choice V · The Paradox of Voluntary Interdependence</title>
+<style>/*SHARED*/
+h1{font-size:clamp(38px,6vw,60px);max-width:810px}h2{margin-top:20px}
+.chart{width:100%;display:block;overflow:visible;margin:5px 0}
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend b{height:3px;width:20px;display:inline-block}
+.card{min-width:0}select{max-width:100%}
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.out{margin:16px 0}.out b{font-variant-numeric:tabular-nums}
+#verdict{font:24px Georgia,serif;margin:12px 0}
+#paths{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0}
+#paths b{font:30px Georgia,serif;color:#174741}
+#paths p{font-size:14px;margin:4px 0}
+@media(max-width:690px){.grid{grid-template-columns:1fr}nav{gap:10px}nav button{font-size:13px}
+#paths{grid-template-columns:1fr 1fr;gap:8px}#paths .card{padding:12px}#paths b{font-size:24px}
+h2{font-size:25px}.legend{font-size:12px}header{letter-spacing:.6px}}
+</style></head><body><main>
+<header><b><svg width="42" height="26" viewBox="0 0 42 26" fill="none" stroke-width="2.5" aria-hidden="true"><circle cx="13" cy="13" r="11" stroke="#34766a"/><circle cx="29" cy="13" r="11" stroke="#b34e32"/></svg> Mutual Choice V</b><span>Offline · Synthetic</span></header>
+<h1>The paradox of <i>voluntary interdependence</i></h1>
+<p>Can staying become more valuable while leaving gets easier? Follow two partners, then look inside a model of shock and recovery.</p>
+<nav aria-label="Experiments"><button aria-pressed="true">01 &nbsp; Staying</button><button aria-pressed="false">02 &nbsp; Recovery</button><button aria-pressed="false">03 &nbsp; Together</button></nav>
+<section>
+<h2>What would it cost to leave?</h2>
+<p>The premium is the extra value of working together over the independent alternative. The barrier is the practical cost of switching. Total loss includes both.</p>
+<div class="grid"><div class="card"><label for="plan">How the partnership evolves</label><select id="plan"></select>
+<label for="metric">Cost definition</label><select id="metric"><option>Practical barrier</option><option>Total loss</option></select>
+<label for="round">Round <b id="time"></b></label><input id="round" type="range" min="0" max="8" value="3">
+<small id="minimum"></small></div>
+<div class="card"><div class="eyebrow">Value and cost · common units</div><div id="money"></div><small>Overlapping lines mean equal values. Select a round to compare the values below. Figures are rounded.</small></div></div>
+<div class="out" aria-live="polite"><div><div class="eyebrow">Premium each</div><b id="premium"></b></div><div><div class="eyebrow" id="alabel"></div><b id="a"></b></div><div><div class="eyebrow" id="blabel"></div><b id="b"></b></div></div>
+<p id="story"></p><small>The project has three effort units per round in the first four scenarios. The minimum is the smallest budget that permits a fixed split with a rising premium and two strictly falling barriers from the start.</small>
+</section>
+<section hidden>
+<h2>Can someone feel deeply and recover faster?</h2>
+<p>Depth of connection, peak shock and total disruption are separate quantities. In this simulation the starting values are 2, 2 and 8. One tick is an abstract time step.</p>
+<div class="grid"><div class="card">
+<label for="pattern">Response mechanism</label><select id="pattern"></select>
+<label><input id="independent" type="checkbox">Without partner-supplied support</label>
+<small>Two simulated worlds. No one needs to lose support to run this comparison.</small>
+<div id="verdict" aria-live="polite"></div></div>
+<div class="card"><div class="eyebrow">Disruption following one event</div><div id="shock"></div><small>The dashed line is what an observer sees. Area includes the entire recovery tail beyond this chart.</small></div></div>
+<div class="out" aria-live="polite"><div><div class="eyebrow">Depth</div><b id="depth"></b></div><div><div class="eyebrow">Peak shock</div><b id="peak"></b></div><div><div class="eyebrow">Total disruption</div><b id="area"></b></div></div>
+<p id="note"></p><small>Agency checks cover warnings, refusal, control, authorship and exit. The verdict compares both worlds with the starting conditions. No intervention, device or clinical effect is modeled.</small>
+</section>
+<section hidden><h2>One possible trajectory</h2>
+<p>In this example both people gain the same skills. As the relationship matures, its extra value rises. Even when the peak shock of loss tracks emotional depth exactly, the response can get shorter.</p>
+<div class="card"><label for="step">Relationship round <b id="index"></b></label><input type="range" id="step" min="0" max="8" value="2">
+<div id="paths" aria-live="polite"></div>
+<small>Separate scales. Each miniature chart spans rounds zero through eight. The marker follows the selected round.</small></div>
+<h2>What limits the result?</h2><p>The practical barrier can approach zero here. The first shock still counts. Its peak sets a lower bound on total disruption. And the value given up by leaving grows with the premium.</p>
+<small>This constructed example assumes that recovery can speed up independently. It gives no reason to infer consent, suppress grief or tolerate repeated harm.</small>
+</section>
+<footer><span>Relationship lab · 05</span><span>Local only · No data saved</span></footer>
+</main><script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id),set=(id,x)=>el(id).textContent=x;
+const fmt=x=>String(+x.toFixed(3)), colors=['#20776b','#b54822','#453d81'];
+const tabs=[...document.querySelectorAll('nav button')];
+tabs.forEach((b,i)=>b.onclick=()=>{
+ tabs.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));
+ document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j)
+});
+function chart(rows,labels,mark,unit){
+ const n=rows.length-1,top=Math.ceil(Math.max(...rows.flat())),x=i=>34+375*i/n,y=v=>186-164*v/top;
+ let svg='<svg role="img" aria-label="'+labels.join(', ')+' by '+unit+'" class="chart" viewBox="0 0 430 225" fill="none" font-family="system-ui" font-size="12">';
+ for(let i=0;i<=4;i++){
+  const val=top*i/4;
+  svg+='<path d="M34 '+y(val)+'H410" stroke="#dedfd7"/><text x="29" y="'+(y(val)+4)+'" text-anchor="end" fill="#455b58">'+fmt(val)+'</text>'
+ }
+ for(let i=0;i<=n;i++)svg+='<text fill="#455b58" text-anchor="middle" x="'+x(i)+'" y="204">'+i+'</text>';
+ svg+='<text fill="#455b58" x="222" text-anchor="middle" y="222">'+unit+'</text>';
+ if(mark!==null)svg+='<path d="M'+x(mark)+' 12V186" stroke="#789a92" stroke-dasharray="3 3"/>';
+ labels.forEach((s,j)=>{
+  const pts=rows.map((r,i)=>x(i)+','+y(r[j])).join(' ');
+  svg+='<polyline points="'+pts+'" stroke="'+colors[j]+'" stroke-width="'+(j===2?2.5:4)+'" '+(j===2?'stroke-dasharray="6 5"':'')+'/>';
+  if(mark!==null)svg+='<circle cx="'+x(mark)+'" cy="'+y(rows[mark][j])+'" r="5" fill="'+colors[j]+'" stroke="white"/>';
+ });
+ return svg+'</svg><div class="legend">'+labels.map((s,i)=>'<span><b style="border-top:3px '+(i===2?'dashed':'solid')+' '+colors[i]+'"></b>'+s+'</span>').join('')+'</div>'
+}
+for(const [id,cases] of [['plan',data.economics],['pattern',data.recovery]])for(const c of cases)el(id).add(new Option(c.label));
+function money(){
+ const c=data.economics[el('plan').selectedIndex],k=el('metric').selectedIndex,t=+el('round').value;
+ const rows=c.series.map(r=>[r[0],r[1+2*k],r[2+2*k]]),label=k?'total loss':'barrier';
+ set('time',t);set('story',c.note);set('minimum',c.minimum?'Minimum shared effort per round · '+c.minimum:'Separate bounded example');
+ el('money').innerHTML=chart(rows,['Premium','A '+label,'B '+label],t,'Round');
+ set('alabel','A '+label);set('blabel','B '+label);
+ ['premium','a','b'].forEach((id,i)=>set(id,fmt(rows[t][i])))
+}
+function shock(){
+ const c=data.recovery[el('pattern').selectedIndex],r=c.variants[+el('independent').checked];
+ set('note',c.note);set('verdict',c.result);
+ el('shock').innerHTML=chart(r.series,['Baseline','Underlying','Reported'],null,'Ticks since event');
+ for(const id of ['depth','peak','area'])set(id,r[id])
+}
+function together(){
+ const t=+el('step').value;set('index',t);
+ const labels=['Premium','Practical barrier','Depth and peak','Duration factor','Total disruption','Loss including premium'];
+ const values=data.frontier.map(r=>[...r,r[0]+r[1]]);
+ el('paths').innerHTML=labels.map((name,i)=>{
+  const v=values.map(r=>r[i]),lo=Math.min(...v),hi=Math.max(...v),y=u=>57-49*(u-lo)/(hi-lo);
+  return '<div class="card"><p>'+name+'</p><b>'+fmt(v[t])+'</b><svg viewBox="0 0 180 65" class="chart" aria-hidden="true"><polyline fill="none" stroke="'+colors[i%3]+'" stroke-width="2" points="'+v.map((u,j)=>(6+21*j)+','+y(u)).join(' ')+'"/><circle r="4" fill="'+colors[i%3]+'" cx="'+(6+21*t)+'" cy="'+y(v[t])+'"/></svg></div>'
+ }).join('')
+}
+for(const id of ['round','plan','metric'])el(id).oninput=money;
+for(const id of ['pattern','independent'])el(id).oninput=shock;
+el('step').oninput=together;money();shock();together();
+</script></body></html>

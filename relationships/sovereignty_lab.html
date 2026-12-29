@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mutual Choice VI · The Sovereignty of Becoming</title>
+<style>/*SHARED*/
+h1{font-size:clamp(38px,6vw,61px)}h2{margin-top:18px}
+.card{min-width:0}select{max-width:100%}label{font-size:15px}input[type=range]{margin:0}
+.answer{font:27px/1.2 Georgia,serif;color:#1b534d;margin:8px 0 14px}
+.answer em{color:#a44328}.track{height:9px;background:linear-gradient(90deg,#ede6db 49.6%,#687e72 49.6% 50.4%,#ede6db 50.4%);position:relative;margin:8px 0;border-radius:4px}
+.track div{position:absolute;height:100%;border-radius:3px}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:#667671}
+#story{max-width:420px}#notes{margin-bottom:6px}
+td,th{padding:11px 3px;text-align:center}td:first-child,th:first-child{text-align:left}
+td span{display:inline-block;width:16px;height:16px;vertical-align:middle;border-radius:50%;background:#e1e5df}
+td .kept{background:#23786d;box-shadow:inset 0 0 0 4px #23786d,inset 0 0 0 5px #fffdf8}
+#decision{font:29px/1.2 Georgia,serif;color:#92452e;margin:10px 0}#info{margin:14px 0}
+.kicker{font:600 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px;color:#8b4327}
+@media(max-width:650px){nav{gap:9px}nav button{font-size:13px}.answer{font-size:23px}h2{font-size:26px}td,th{font-size:13px}
+header,footer{letter-spacing:.6px}.line{gap:5px}label{padding-top:10px}}
+</style></head><body><main>
+<header><b><svg width="42" height="26" viewBox="0 0 42 26" fill="none" stroke-width="2.5" aria-hidden="true"><circle cx="13" cy="13" r="11" stroke="#34766a"/><circle cx="29" cy="13" r="11" stroke="#b34e32"/></svg> Mutual Choice VI</b><span>Offline · Synthetic</span></header>
+<h1>The sovereignty of <i>becoming</i></h1>
+<p>Can I freely choose to change, keep a way back, and later refuse to take it?</p>
+<nav aria-label="Experiments"><button aria-pressed="true">01 &nbsp; Choice</button><button aria-pressed="false">02 &nbsp; Return plan</button><button aria-pressed="false">03 &nbsp; Consent</button></nav>
+<section><h2>Two answers. Six possible stories.</h2>
+<p>Ari considers changing from a familiar working style A to a new style B. In every example the observer hears the same answers.</p>
+<label for="story">Underlying situation</label><select id="story"></select>
+<div class="grid">
+<div class="card"><div class="eyebrow">Earlier · Choose the change?</div><div class="answer">“Yes, I want to try B.”</div>
+<div class="kicker">Preference before the change</div><div id="before"></div>
+<p id="earlier"></p></div>
+<div class="card"><div class="eyebrow">Later · Return to A?</div><div class="answer">“No, I want to keep B.”</div>
+<div class="kicker">Preference after the change</div><div id="after"></div>
+<p id="later"></p></div></div>
+<div class="out" aria-live="polite"><div><div class="eyebrow">Free choice test</div><b id="free"></b></div><div><div class="eyebrow">Also reversed ranking</div><b id="flip"></b></div><div><div class="eyebrow">From answers alone</div><b>Unresolved</b></div></div>
+<p id="notes"></p><small id="uncertain"></small>
+</section>
+<section hidden><h2>Which ways back stay open?</h2>
+<p>First Ari changes pace and feedback. Later Ari changes pace again and switches workspace. Each displaced setting needs its own record. Can one plan preserve a choice between both previous profiles?</p>
+<div class="grid">
+<div class="card">
+<label for="budget">Copy budget <b id="n"></b></label><input type="range" id="budget" min="0" max="8" value="5">
+<label for="slots">Independent local slots <b id="capacity"></b></label><input type="range" id="slots" min="0" max="4" value="1">
+<label for="mode">Prepare for</label><select id="mode"><option value="online">Both providers online</option><option value="single" selected>Either provider lost</option><option value="shared">Both providers lost</option></select>
+<label for="plan">Protect these numbered records</label><select id="plan"></select>
+<small id="alternatives"></small>
+<label for="erase">Delete a record after planning</label><select id="erase"><option>Keep planned copies</option></select></div>
+<div class="card"><div class="eyebrow">One possible layout</div>
+<table><thead><tr><th>Record</th><th>Local</th><th>Left</th><th>Right</th></tr></thead><tbody id="records"></tbody></table>
+<small id="info"></small>
+<small>Local copies remain available in all modeled outages. A filled circle uses one copy. All records are fictional. Deletion affects every copy in this scenario.</small></div></div>
+<div class="out" aria-live="polite">
+<div><div class="eyebrow">Origin after edit 1</div><b id="early"></b></div>
+<div><div class="eyebrow">Origin after edit 2</div><b id="origin"></b></div>
+<div><div class="eyebrow">Middle after edit 2</div><b id="middle"></b></div></div>
+<p id="status"></p>
+<small>After deletion the three checks replay the plan without that record. A guarantee covers the selected outages. It says nothing about restoring a person's entire history or identity.</small>
+</section>
+<section hidden><h2>Who gets to decide today?</h2>
+<p>Ari has made both changes. Use the selected plan from Return plan and ask whether Ari can open a review of the original settings.</p>
+<div class="grid"><div class="card"><div class="eyebrow">Evidence today</div>
+<label for="reply">Current request</label><select id="reply"></select>
+<p id="route"></p><small>Changing the scenario starts a separate hypothetical review. No setting is applied.</small></div>
+<div class="card" aria-live="polite"><div class="eyebrow">Current disposition</div><div id="decision"></div><p id="detail"></p></div></div>
+<p>Declining a return leaves the records alone. Deleting records is a separate choice. A decision to restore a work setting never renews a relationship.</p>
+</section>
+<footer><span>Relationship lab · 06</span><span>Local only · No data saved</span></footer>
+</main><script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id), set=(id,x)=>el(id).textContent=x;
+const tabs=[...document.querySelectorAll('nav button')];
+tabs.forEach((b,i)=>b.onclick=()=>{
+ tabs.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));
+ document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j)
+});
+for(const [id,cases] of [['story',data.stories],['reply',data.reviews]])for(const c of cases)el(id).add(new Option(c.label));
+data.fields.forEach((f,i)=>el('erase').add(new Option((i+1)+' · '+f)));
+function story(){
+ const s=data.stories[el('story').selectedIndex];
+ for(const id of ['before','after']){
+  const v=s[id],w=Math.abs(v)*24;
+  el(id).innerHTML='<div class="track"><div style="left:'+(v<0?50-w:50)+'%;width:'+w+'%;background:'+(v<0?'#ab502e':'#277469')+'"></div></div><div class="ends"><span>A</span><span>'+(v<0?'A':'B')+' ahead by '+Math.abs(v)+'</span><span>B</span></div>'
+ }
+ set('earlier','Value of the experience +'+s.value+'. Overall margin for changing +'+s.entry+'.');
+ set('later','Return cost '+s.cost+'. Overall margin for keeping B +'+s.decline+'.');
+ set('free',s.qualifies?'Passes':'Fails');set('flip',s.strong?'Passes':'Fails');set('notes',s.note);
+ set('uncertain',data.count.toLocaleString('en-US')+' simulated worlds match the two answers. The test requires free entry and review, a working return option and a strict preference for B even when return is free.')
+}
+const options=()=>data.plans[el('budget').value+'/'+el('mode').value+'/'+el('slots').value];
+function plans(){
+ set('n',el('budget').value);set('capacity',el('slots').value);
+ const rows=options(),pick=el('plan');pick.replaceChildren();
+ rows.forEach(r=>pick.add(new Option(r.label)));
+ const favorite=rows.findIndex(r=>r.variants[0].menu.includes('origin'));
+ pick.selectedIndex=Math.max(0,favorite);
+ set('alternatives',rows.length+' maximal record set'+(rows.length===1?'':'s')+' before deletion. Compare before committing to a plan.');
+ layout()
+}
+function current(){return options()[el('plan').selectedIndex].variants[el('erase').selectedIndex]}
+function layout(){
+ const c=current(),body=el('records');body.replaceChildren();
+ c.copies.forEach((row,i)=>{
+  const tr=body.insertRow();tr.insertCell().textContent=(i+1)+' · '+data.fields[i];
+  row.forEach(bit=>{const dot=document.createElement('span');dot.className=bit?'kept':'';dot.setAttribute('role','img');dot.setAttribute('aria-label',bit?'Copy':'Empty');tr.insertCell().append(dot)})
+ });
+ set('info',c.cost+' copies remaining. Origin needs 1, 2 and 4 after both edits. Middle needs 3 and 4.');
+ for(const k of ['early','origin','middle'])set(k,c.menu.includes(k)?'Available':'No guarantee');
+ set('status',c.menu.length===3?'Ari can choose later between both former profiles under the selected conditions.':c.menu.length?'This plan preserves some routes. An unprotected setting may be lost.':'No whole profile is guaranteed. Individual surviving records may still be useful.');
+ consent()
+}
+function consent(){
+ const ready=current().menu.includes('origin'),key=data.reviews[el('reply').selectedIndex].outcomes[+ready];
+ set('route',ready?'The selected plan preserves the original settings.':'The selected plan cannot guarantee the original settings.');
+ const msg={'declined':['Declined','Today’s refusal stands. No previous agreement can override it.'],
+ 'review-only':['Review only','A current request and all modeled checks are present. Any further step would require a separate decision.'],
+ 'unresolved':['Unresolved','A current request from Ari for this exact version or other necessary evidence is missing.'],
+ 'blocked':['Blocked','A guaranteed return route or an agency safeguard is absent. No partial restoration is substituted.']};
+ set('decision',msg[key][0]);set('detail',msg[key][1])
+}
+for(const id of ['mode','budget','slots'])el(id).oninput=plans;
+for(const id of ['plan','erase'])el(id).oninput=layout;
+el('reply').oninput=consent;el('story').oninput=story;story();plans();
+</script></body></html>

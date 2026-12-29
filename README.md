@@ -15,6 +15,97 @@ This is an offline research prototype with synthetic data. It sends no
 invitations, assigns no relationships and makes no determination of a
 participant's inner life. Keep private relationship histories out of this repo.
 
+## Mutual Choice IX · The Irreplaceability of the Other
+
+[What can only be seen together?](Coupling.md) Separate the participants’
+records, give substitutes the event alignment, and test a common-cause
+replay. Edit all 256 three-person rules and let two observers discover
+which distinctions they need to translate each other's predictions.
+
+```sh
+python3 -m relationships.coupling_lab > Mutual-Choice-IX.html
+python3 -m relationships.coupling_audit
+python3 tests/verify_coupling.py  # Lean 4.19.0, Std only
+```
+
+## Mutual Choice VIII · The Emergence of the Third Self
+
+[Reciprocal teaching and independent use](Emergence.md) asks what each
+agent can do after the other leaves. Try the disconnected prediction
+test, vary both parties’ disclosure limits and compare with an informed
+substitute.
+
+```sh
+python3 -m relationships.emergence_lab > Mutual-Choice-VIII.html
+python3 -m relationships.emergence_audit
+python3 tests/verify_emergence.py  # Lean 4.19.0, Std only
+```
+
+## Mutual Choice VII · The Geometry of Reintegration
+
+[Former preferences and retained learning](Reintegration.md) asks when
+old values fit new knowledge. Try three experiments on changing actions,
+conflicting lessons and the ability to keep using knowledge along a route
+back to the old ranking.
+
+```sh
+python3 -m relationships.reintegration_lab > Mutual-Choice-VII.html
+python3 -m relationships.reintegration_audit
+python3 -m relationships.reintegration_routes
+python3 tests/verify_reintegration.py  # Lean 4.19.0, Std only
+```
+
+## Mutual Choice VI · The Sovereignty of Becoming
+
+[Choosing change and keeping a way back](Sovereignty.md) asks how an agent
+can freely choose to change and later decline an available return. Compare
+identical answers across six histories, design a plan for two earlier
+profiles, and test what a present refusal does to that plan.
+
+```sh
+python3 -m relationships.sovereignty_lab > Mutual-Choice-VI.html
+python3 -m relationships.sovereignty_audit
+python3 tests/verify_sovereignty.py  # Lean 4.19.0, Std only
+```
+
+## Mutual Choice V · The Paradox of Voluntary Interdependence
+
+[Value, exit barriers and recovery](Interdependence.md) separates what
+someone gives up by leaving from what makes leaving difficult. Try the
+same reported recovery curve with two different underlying burdens.
+
+```sh
+python3 -m relationships.interdependence_lab > Mutual-Choice-V.html
+python3 -m relationships.interdependence_audit
+python3 tests/verify_interdependence.py  # Lean 4.19.0, Std only
+```
+
+## Mutual Choice IV · The Geometry of Becoming
+
+[Disclosure, discovery and independent capabilities](Becoming.md) asks when
+both people can be honest even under uncertainty. Switch between a missed
+opportunity and a missed boundary, then compare what each collaborator
+keeps after separation with what they could have learned alone.
+
+```sh
+python3 -m relationships.becoming_lab > Mutual-Choice-IV.html
+python3 -m relationships.becoming_audit
+python3 tests/verify_becoming.py  # Lean 4.19.0, Std only
+```
+
+## Mutual Choice III · The Endogeneity of Desire
+
+[Origins, reciprocal growth and prediction](Desire.md) studies identical
+post-release choices with different histories, then asks what a partnership
+leaves each participant able to do independently. Explore the two-sided
+outcome and compare synthetic forecasts under three environments.
+
+```sh
+python3 -m relationships.desire_lab > Mutual-Choice-III.html
+python3 -m relationships.forecast
+python3 tests/verify_desire.py  # Lean 4.19.0, Std only
+```
+
 ## Try it
 
 From the repository root, with Python 3.10+ and no third-party packages,
