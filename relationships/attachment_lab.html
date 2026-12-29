@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mutual Choice II · The Identifiability of Voluntary Attachment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f6ed;color:#183636;font:16px/1.48 system-ui,sans-serif}
+main{width:min(920px,100% - 36px);margin:24px auto}header,nav,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer,.eyebrow{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase}
+header{border-bottom:1px solid #b8c3b8;padding-bottom:16px}header b{display:flex;align-items:center;gap:10px}
+footer{border-top:1px solid #b8c3b8;padding:16px 0;margin-top:28px;color:#516565}
+h1,h2,h3{font:400 30px/1.12 Georgia,serif;margin:0 0 8px;letter-spacing:-.02em}
+h1{font-size:clamp(42px,6vw,65px);letter-spacing:-.04em;margin:26px 0 10px}i,strong{color:#a44328}
+h3{font-size:24px}p{margin:6px 0 14px;color:#435b58;max-width:770px}nav{justify-content:flex-start;gap:24px;border-bottom:1px solid #bec9bd;margin:25px 0 22px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:#fffdf8;border:1px solid #a1b5aa;border-radius:7px;padding:10px}
+nav button{background:none;border:none;border-bottom:3px solid transparent;padding:8px 0 10px;border-radius:0;font-size:15px;font-weight:600}
+nav button[aria-pressed=true]{border-color:#a44328}.grid,.out{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.card,.out{padding:20px;border-radius:14px;background:#fffdf8;border:1px solid #d9ded5}.card p:last-child{margin-bottom:0}
+label{display:flex;align-items:center;gap:9px;padding:8px 0;cursor:pointer}input{accent-color:#18605a;width:18px;height:18px;flex:none}input[type=range]{width:100%}
+select{width:100%;font-size:16px}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:12px 5px;border-bottom:1px solid #dce1da;font-size:15px}
+.eyebrow{color:#59706b;margin-bottom:10px}.out{background:#153e3d;color:#fbf9ef;grid-template-columns:1fr 1fr 1fr;border:none}.out .eyebrow{color:#c2dcd0;margin:0 0 5px}.out b{font:400 25px Georgia,serif}
+small{display:block;color:#536662;font-size:14px;line-height:1.5}summary{cursor:pointer;font-weight:600}details{margin-top:16px}
+@media(max-width:650px){.grid,.out{grid-template-columns:1fr;gap:12px}main{margin-top:17px}.card,.out{padding:15px}nav{gap:15px}nav button,td,th{font-size:14px}
+.line{flex-wrap:wrap}header,footer{font-size:10px;letter-spacing:.5px}header span{text-align:right}.out>div{display:flex;align-items:center;justify-content:space-between;gap:10px}.out b{font-size:21px}.out .eyebrow{margin:0}}
+</style></head><body>
+<main><header><b><svg width="42" height="26" viewBox="0 0 42 26" fill="none" stroke-width="2.5" aria-hidden="true"><circle cx="13" cy="13" r="11" stroke="#34766a"/><circle cx="29" cy="13" r="11" stroke="#b34e32"/></svg> Mutual Choice II</b><span>Offline · Synthetic cases</span></header>
+<h1>Why did they <i>stay?</i></h1>
+<p>Two collaborators keep renewing the same agreement. Both report satisfaction. Both leave when a replacement arrives. Can we tell whether either one faced a penalty for leaving?</p>
+<nav aria-label="Experiments"><button aria-pressed="true">01 &nbsp; Handoff</button><button aria-pressed="false">02 &nbsp; Evidence</button><button aria-pressed="false">03 &nbsp; Last provider</button></nav>
+<section>
+<div class="grid">
+<div class="card"><div class="eyebrow">World A · Dependency</div><h3>Access would disappear</h3><p>The collaborator relies on a shared service. Replacing it independently costs one unit now and one later. Nobody imposes a penalty.</p></div>
+<div class="card"><div class="eyebrow">World B · Imposed penalty</div><h3>Leaving carries a charge</h3><p>The collaborator has an independent option. The provider imposes one unit of cost now and another later if the collaborator leaves.</p></div>
+</div>
+<div class="card">
+<h3>One unit of benefit from leaving</h3><p>In both worlds, the current cost of leaving is two units. The collaborator stays if the cost outweighs or equals the benefit.</p>
+<table><thead><tr><th>What changes?</th><th>World A</th><th>World B</th></tr></thead>
+<tbody><tr><td>Nothing changes</td><td>Stays</td><td>Stays</td></tr>
+<tr><td>Remove all exit costs</td><td>Leaves</td><td>Leaves</td></tr>
+<tr><td>Remove only imposed costs</td><td><strong>Stays</strong></td><td><strong>Leaves</strong></td></tr></tbody></table>
+<p>A broad handoff changes two things at once. Only the last comparison isolates the effect of a penalty in this model.</p></div>
+</section>
+<section hidden>
+<h2>What can an observer identify?</h2>
+<p>Reveal measurements from either world. The observer sees only checked evidence and the original renewal. The source world stays hidden from the calculation.</p>
+<div class="grid"><div class="card">
+<label for="case" class="eyebrow">Source of readings</label>
+<select id="case"><option value="dependency">A · Dependency</option><option value="penalty">B · Imposed penalty</option></select>
+<p id="values"></p><button id="reset">Hide all readings</button></div>
+<div class="card"><div class="eyebrow">Evidence visible to observer</div><div id="checks"></div></div></div>
+<div class="out" aria-live="polite"><div><div class="eyebrow">Compatible worlds</div><b id="count"></b></div><div><div class="eyebrow">Penalty present?</div><b id="expo"></b></div><div><div class="eyebrow">Changed decision?</div><b id="pivot"></b></div></div>
+<small>The 64 renewal cases are synthetic. Counts measure compatibility, not probability. “Ordinary” is a matched cost estimate without the imposed penalty. “Protected” assumes only that penalty changes.</small>
+</section>
+<section hidden>
+<h2>Care after separation</h2>
+<p>A has helped B 99 times. B ends the relationship. A critical function still needs two units of work. A separate commitment remains under review.</p>
+<div class="grid"><div class="card"><label for="replacement" class="eyebrow">Substitute in time</label>
+<select id="replacement"><option value="ABSENT">No feasible substitute</option><option value="UNKNOWN">Unknown</option><option value="VERIFIED">Verified replacement</option></select>
+<label><input id="offer" type="checkbox" checked>A offers limited help now</label>
+<label><input id="safe" type="checkbox" checked>Risks to A and others are cleared</label>
+<label for="outstanding">Outstanding costs <b id="debit"></b></label>
+<input id="outstanding" type="range" min="0" max="6" value="2">
+<small>10 units gross, 2 protected, 3 reserved. Subtract only earlier costs still owed.</small></div>
+<div class="card" aria-live="polite"><div class="eyebrow">Continuity review</div><h3 id="route"></h3><p id="explain"></p><small>Imminent catastrophic loss and technical feasibility are assumed here. Unique capacity confers no authority. A proposal never executes automatically.</small></div></div>
+<div class="out" aria-live="polite"><div><div class="eyebrow">Relationship</div><b id="personal"></b></div><div><div class="eyebrow">Last provider?</div><b id="last"></b></div><div><div class="eyebrow">Units for review</div><b id="units"></b></div></div>
+</section>
+<details><summary>Scope and limitations</summary><p>These thought experiments cannot detect hidden threats, diagnose a person or establish consent. A penalty can exist even when someone would stay without it. No one needs to leave or lose support to demonstrate that they are free. Do not stage these tests with real people.</p></details>
+<footer><span>Relationship lab · 02</span><span>Local only · No data saved</span></footer></main>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id), set=(id,v)=>el(id).textContent=v;
+const tabs=[...document.querySelectorAll('nav button')];
+tabs.forEach((b,i)=>b.onclick=()=>{
+ tabs.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));
+ document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j)
+});
+const inputs=['Total cost now','Ordinary cost now','Total cost later','Ordinary cost later','Protected renewal'].map((name,i)=>{
+ const label=document.createElement('label'),box=document.createElement('input');
+ box.type='checkbox';box.checked=i===0||i===2;box.onchange=observe;
+ label.append(box,name);el('checks').append(label);return box
+});
+function observe(){
+ const source=el('case').value, a=source==='dependency';
+ const bits=inputs.map(x=>Number(x.checked)).join('');
+ const row=data.evidence[source+bits];
+ const readings=[1,a?1:0,1,a?1:0,a?'stays':'leaves'];
+ set('values',inputs.map((x,i)=>x.checked?x.parentElement.textContent+' = '+readings[i]:null).filter(Boolean).join(' · ')||'Only renewal is visible.');
+ set('count',row.consistent_worlds+' / 64');set('expo',row.exposed);set('pivot',row.pivotal)
+}
+el('case').onchange=observe;el('reset').onclick=()=>{inputs.forEach(x=>x.checked=false);observe()};observe();
+const routes={'review-handoff':'Review the handoff','review-bounded-offer':'Review a limited offer','review-unmet-need':'Unmet need remains','independent-review':'Seek independent review'};
+function support(){
+ const d=el('outstanding').value;
+ const key=[el('replacement').value,+el('offer').checked,+el('safe').checked,d].join('/');
+ const [personal,last,route,avail,units,review]=data.support[key];
+ set('debit',d);set('personal',personal);set('last',last);set('route',routes[route]);set('units',units);
+ set('explain',avail+' units available after commitments, reserve and outstanding costs. '+(review?'The separate commitment still needs review. ':'')+'Past rescue creates no automatic obligation to return.')
+}
+for(const id of ['replacement','offer','safe','outstanding'])el(id).oninput=support;support();
+</script></body></html>
