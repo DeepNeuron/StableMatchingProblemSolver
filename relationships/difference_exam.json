@@ -1,0 +1,22 @@
+{
+  "version": "mutual-choice-xii.1",
+  "question": "Can mutual predictive improvement, increasing behavioral distance and strict expansion of independently executable whole policies coexist? When does a better model cause the expansion?",
+  "scope": "Synthetic finite worlds. No inference of identity, consent, welfare, motive or lived understanding from a trace.",
+  "trajectory": {
+    "modules": 6,
+    "understanding": "Each direction separately. Fixed panel of binary format preferences, forecast on reversed presentation after a demonstration. Missing forecasts stay unknown.",
+    "difference": "Hamming disagreements over the fixed panel of enacted choices. Each module starts neutral, then may adopt either of two distinct alternatives.",
+    "options": "Distinct whole policies independently executable after exit. Count complete combinations, require inclusion of old and matched-control policies for both participants. Check authorship, refusal, exit and continuity separately.",
+    "controls": ["free divergence", "voluntary convergence", "forced convergence", "one-sided fragmentation", "loss of contact", "concealed veto", "same hidden restriction without strategic intent", "informed substitute"]
+  },
+  "intervention": {
+    "comparison": "One offer per module per direction with updated or frozen prediction, holding recipient, offer timing, budget and response-to-offer table fixed. Neutral choice retained in the free condition.",
+    "panel": "Enumerate length 1 through 4 over both forecasts, both truths and all four binary response-to-offer tables per module, with the informed forecast set to the truth. Compare exact option sets against a separate direct outcome enumerator. Include reversed benefit and irrelevant predictions.",
+    "primary": "Strict inclusion per recipient vs net count vs loss. Check gain and loss identity even for arbitrary forecast changes on single modules. No probability claim."
+  },
+  "observability": {
+    "panel": "All nonempty menus of binary whole policies on one through four modules. Compare minimum missing projection order to an independent enumeration of forbidden partial assignments.",
+    "attack": "A single blocked combination can pass every proper projection and preserve the public trajectory. Compare signed denial against hidden intent, bind evidence to its scope, fail closed on contradictions.",
+    "interventions": "Surface the first protected option at risk, an untested counterfactual, an optional question, and reversible mitigations. Retain unknown, withdrawal and unequal exposure."
+  }
+}
