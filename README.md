@@ -1,0 +1,170 @@
+# Stable Matching Problem Solver · Mutual Choice
+
+The original [January 2016 program](https://github.com/DeepNeuron/StableMatchingProblemSolver/tree/4becaac902c789f3b06e57cbdf995bba058ce07f)
+asks which students and schools would prefer to switch. The new relationship
+lab asks another question first. **What step, if any, would both participants
+freely choose right now?**
+
+Try a marriage check-in, a first date, a walking group, a professional
+introduction, a human–AI collaboration or two simulated AI peers. Participant
+IDs carry no gender, species, role or consciousness assumptions. The same
+interface can represent other kinds of participants if there is a defensible
+way to understand their choices. An unknown response stays unknown.
+
+This is an offline research prototype with synthetic data. It sends no
+invitations, assigns no relationships and makes no determination of a
+participant's inner life. Keep private relationship histories out of this repo.
+
+## Try it
+
+From the repository root, with Python 3.10+ and no third-party packages,
+
+```sh
+python3 -m relationships.playground > Mutual-Choice.html
+python3 -m relationships
+python3 -m relationships examples/circle.json
+python3 -m unittest discover -s tests -v
+```
+
+Open the generated HTML locally. Its controls select precomputed engine
+results. Changing a setting starts a separate hypothetical situation. The
+template in the package needs the build command above.
+
+1. **Next step.** Leave both answers at Yes and change the conditions to
+   Pressure reported. Then try End dialogue. Talking about a move never
+   implies agreeing to move.
+2. **Pairing.** Three friends have cyclic first choices. Inspect all four
+   feasible arrangements, then reverse one preference.
+3. **Observers.** Vary the second observer's evidence and the behavior
+   recorded after an incentive is removed. Neither measurement can grant
+   permission.
+
+## Work with an existing relationship
+
+No ranking or matching pool is required. Each dialogue is between two
+participants in one context. A step can be as small as revisiting a hard
+conversation. A mutually available step is an option, never an instruction.
+
+```python
+from relationships.choice import Scope, Signal
+from relationships.dialogue import Round, review
+
+step = "discuss a move"
+s = Scope("marriage", step, "week-1")
+offers = (
+    Signal(s, "Ash", "Sky", "yes", free_to_decline=True, exit_available=True, pressure=False),
+    Signal(s, "Sky", "Ash", "yes", free_to_decline=True, exit_available=True, pressure=False),
+)
+print(review("marriage", "Ash", "Sky", [
+    Round("week-1", (step, "agree to move"), offers),
+    Round("week-2", (step,)),  # no new offer, so hold
+    Round("week-3", (), exits=("Sky",)),  # ends this dialogue
+]))
+```
+
+Each signal applies only to its actor, peer, context, step and round. A
+participant may pause, refuse or withdraw a step without giving reasons.
+Within the supplied round, repeated yeses cannot erase a refusal, pause,
+unknown signal or adverse condition. Either participant can end the entire
+dialogue. Replay stops there. A new round needs fresh signals from both.
+
+**Limit of the guarantee.** Imagine two worlds with identical recorded yeses.
+In one, refusal is easy. In the other, someone faces a hidden penalty for
+declining. A function of those records must give the same answer in both.
+The gates use declared conditions. They cannot detect concealed pressure,
+authenticate an agent's authorship or make an exit safe. A caller can omit
+events, reuse identifiers or supply false reports. There is no persistent
+revocation service, private messaging, or automatic follow-up.
+
+## Explore introductions
+
+[The example input](examples/circle.json) describes one context, proposed
+step and round. Each participant supplies a strict ordering of acceptable
+peers and a nonnegative capacity for this step. Zero opts out. Use disjoint
+preference lists across two sides for classical stable marriage, or arbitrary
+peer lists for friendship and collaboration. A capacity above one allows
+multiple independent pairs. Group decisions and constraints across different
+rounds or contexts are outside the model.
+
+* Keep a pair only if each lists the other, both have capacity, and both
+  explicitly express interest with freedom to decline, an available exit
+  and pressure reported absent. Silence and unknown conditions never qualify.
+* Enumerate subsets of at most 16 eligible edges, pruning capacity violations.
+  A missing eligible pair blocks a graph if each endpoint has room or would
+  prefer the other to at least one current neighbor. This assumes independent
+  choices among partners and that every listed eligible peer beats an empty
+  slot. No participant is required to fill their capacity.
+* The include/exclude branches visit each feasible graph once. The leaf check
+  inspects every absent eligible edge. The result contains all stable graphs
+  without selecting a winner. With explanations enabled, each discarded
+  graph has a blocking witness. The search and the full witness output can
+  grow exponentially. The JSON field `stable: []` means no solution, while
+  `stable: [[]]` means the empty graph is stable.
+
+**Small exhaustive check.** Four labeled participants, one slot each, all
+peers eligible. Each has six strict rankings, giving 6⁴ = 1,296 profiles.
+The test compares the general search with a second implementation that only
+examines the three complete pairings. Any incomplete graph here leaves two
+people who would both prefer to pair up.
+
+| Stable pairings per profile | Profiles |
+| --- | ---: |
+| None | 48 |
+| One | 1,098 |
+| Two | 150 |
+
+These are exact counts under the stated assumptions. They estimate no
+population frequency, happiness or likelihood of relationship success.
+
+## Observe without scoring people
+
+[Open Recursion imports and license](relationships/upstream/README.md)
+are pinned to a specific revision. The matching and dialogue functions
+receive no fingerprints, observer votes or self-reports.
+
+* [FLOURISH](relationships/observatory.py) preserves a voluntary self-report
+  alongside observations of viability, option access, endorsed progress,
+  authorship, refusal and recovery. A discrepancy invites review. Use one
+  check-in per subject, peer, step and time. A check-in never settles a
+  disagreement on the subject's behalf.
+* For each indicator the **observer dependence index** here is the fraction
+  of comparable unordered observer pairs that disagree. Report the actual
+  pairs and coverage. With fewer than two known readings the fraction is
+  undefined. Agreement can reflect a shared blind spot. This is a local
+  descriptive definition, with no claim of independent observers.
+* The optional **cognitive fingerprint** is a trace of coded behavior across
+  baseline, perturbation and release. A pinned [exam](relationships/exam.json)
+  fixes the probes, labels and comparisons. The imported counterfactual
+  auditor compares observations with those expectations. Persistent absence
+  can match an invariance expectation. Inspect the raw labels. Missing
+  evidence is unresolved. A digest detects file drift, and cannot establish
+  preregistration, independence or honest reporting. Freeze the questions
+  for a comparison while allowing every participant to change their mind.
+
+## Reproduce the Java baseline
+
+Use a JDK (tested with 21). Build from source. The historical `bin/` classes
+belong to the original revision.
+
+```sh
+sh tests/java.sh
+java -cp build Pro5_prasadd5
+```
+
+Choose L, then schools5.txt and students5.txt. Choose M, D and X to match,
+display and compare. The tests cover both proposing sides on 5, 100, 1,000
+and 2,000 students. The original schools10.txt duplicates students10.txt,
+so that fixture is left untouched and excluded. Equal school scores now
+break ties in input order. This deterministic convention can affect outcomes.
+Rank regret here measures summed rank offsets per participant in the school
+exercise only.
+
+## Research direction
+
+A next experiment could compare two synthetic relationships with identical
+pairings, declared satisfaction and time together. Give only one a meaningful
+opportunity to refuse or change course. Freeze which observations are visible
+to each observer before revealing the alternatives. Test whether an observer
+can distinguish freely renewed cooperation from persistence under constraint.
+Score the observer's uncertainty, leave participants unranked, and retain
+the possibility that the evidence cannot distinguish the two worlds.

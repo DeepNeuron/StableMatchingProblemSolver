@@ -28,45 +28,13 @@ public class SMPSolver {
 
 
 	//getters
-	public double getAvgSuitorRegret(){ 
-		int totalRegret = 0;
-		//find the regret of each suitor and then divide by s.size();
-		for(int i =0; i < this.S.size(); i++){
-			totalRegret += S.get(i).getRegret();
-		}
-		this.avgSuitorRegret = (totalRegret / S.size());
-		
-		return this.avgSuitorRegret;
-	}
-	public double getAvgReceiverRegret(){
-		int totalRegret = 0;
-		for(int i =0; i< this.R.size(); i++){
-			totalRegret += R.get(0).getRegret();
-		}
-		avgReceiverRegret = totalRegret/R.size();
-		return this.avgReceiverRegret; 
-	
-	}
-	public double getAvgTotalRegret(){ 
-		int totalRegret1 = 0;
-		for(int i =0; i< this.R.size(); i++){
-			totalRegret1 += R.get(0).getRegret();
-		}
-		int totalRegret2 = 0;
-		//find the regret of each suitor and then divide by s.size();
-		for(int i =0; i < this.S.size(); i++){
-			totalRegret2 += S.get(i).getRegret();
-		}
-		
-		avgTotalRegret =  (totalRegret1 + totalRegret2)/((S.size() + R.size()));
-	
-		return this.avgTotalRegret;
-		
-	}
+	public double getAvgSuitorRegret() { calcRegrets(); return avgSuitorRegret; }
+	public double getAvgReceiverRegret() { calcRegrets(); return avgReceiverRegret; }
+	public double getAvgTotalRegret() { calcRegrets(); return avgTotalRegret; }
 	public boolean matchesExist(){  
 		return this.matchesExist; 
 	}
-	public long getTime(){ return 69;}
+	public long getTime(){ return compTime;}
 	public int getNSuitorOpenings (){
 			int nSuitorOpenings =0 ;
 			for(int i =0; i < S.size(); i ++ ){
@@ -90,7 +58,7 @@ public class SMPSolver {
 
 	
 	//setters
-	public void setMatchesExist(boolean b){}
+	public void setMatchesExist(boolean b){ this.matchesExist = b; }
 	public void setSuitorFirst(boolean b){	
 		
 	
@@ -137,73 +105,38 @@ public class SMPSolver {
 	}
 
 	
-	public boolean match(){ 
-		
-		this.clearMatches();
-		
-		int ProposeToNext = 0;
-		this.matchesExist = false;
-		boolean ProposalHappened = false;
-		
-		
-		do{
-	
-		this.matchesExist = true;
-		for ( int SI = 0;  SI < S.size(); SI ++){
-			
-				if( S.get(SI).getNMatches() != S.get(SI).getMaxMatches()){ //If there are matches left to be made for this suitor
-				this.matchesExist = false;
-				ProposeToNext = S.get( SI ).getNextProposal();// Get their top pick and propose to that person
-				
-				ProposalHappened = makeProposal (SI, ProposeToNext); //make proposal to most preferred pick	
-					
-				
-				if(ProposalHappened){
-						if(!R.get(ProposeToNext).isFull()){
-							makeEngagement(SI, ProposeToNext);
-							
-						}
-						else{
-							
-							int worstPartnerIndex = R.get(ProposeToNext).getWorstMatch();
-							int worstPartnerRank = R.get(ProposeToNext).getRanking(worstPartnerIndex);
-							
-							
-							
-							
-							S.get(worstPartnerIndex).unmatch(ProposeToNext);
-							R.get(ProposeToNext).unmatch(worstPartnerIndex);
-							// The relation b/w the worst partner and the receiver has been broken.
-							makeEngagement(SI, ProposeToNext);
-							
-						}
-						
-						
-					}
-					else{
-						
-						S.get(SI).updateNextProposal();
-					}
-					
-		        }
-		   		
-			/*
-			if( SI == S.size() -1 ){ //If we're at the end of loop and not everyone is matched, reset the counter and start again.
-				if(!isEveryoneMatched())
-					SI = 0;
-			}*/
-	    }
-		
-	}while(!this.matchesExist);
-		
-		//this.matchesExist = true;
-		this.matchesExist = true;
-		return this.matchesExist;
+	public boolean match() {
+		long start = System.nanoTime();
+		clearMatches();
+		matchesExist = false;
+		if (!matchingCanProceed()) return false;
+		// The school fixtures have complete rankings and unit capacity on one side.
+		// Consume each proposal exactly once, even after acceptance or displacement.
+		while (!isEveryoneMatched()) {
+			for (int i = 0; i < S.size(); i++) {
+				Participant proposer = S.get(i);
+				if (proposer.isFull()) continue;
+				int j = proposer.getNextProposal();
+				if (j < 0) {
+					clearMatches();
+					return false;
+				}
+				proposer.updateNextProposal();
+				if (!makeProposal(i, j)) continue;
+				Participant receiver = R.get(j);
+				if (receiver.isFull()) {
+					int displaced = receiver.getWorstMatch();
+					S.get(displaced).unmatch(j);
+					receiver.unmatch(displaced);
+				}
+				makeEngagement(i, j);
+			}
+		}
+		compTime = (System.nanoTime() - start) / 1_000_000;
+		matchesExist = true;
+		return true;
 	}
-	
-	
-	
-	
+
 	public boolean isEveryoneMatched(){
 		for(int i =0; i < S.size(); i++){
 			if (S.get(i).getNMatches() != S.get(i).getMaxMatches()){
@@ -215,7 +148,7 @@ public class SMPSolver {
 	
 	 
 	public boolean makeProposal(int suitor, int receiver){  // Suitor proposes
-		int proposalIndex = S.get(suitor).getNextRankProposal(); // Get the rank of the person we're looking for now
+		if (R.get(receiver).getMaxMatches() == 0) return false;
 		
           
 		if ( ! R.get(receiver).isFull() ) { //Are they free/do they have free spots?		
@@ -357,54 +290,21 @@ public class SMPSolver {
 	
 	// Check if a matching is stable 
 	}
-	public boolean determineStability(){
-		
-		//Check if our suitor's non-matches prefer us over their worst rank
-		//And if the suitor prefers that non-match over their worst rank
-		for(int SI=0; SI< S.size(); SI++){
-			//Check if we're NOT matched to a Receiver
-			for(int RI = 0; RI< R.size(); RI++){
-				if(!S.get(SI).matchExists(RI)){
-					//now check if they prefer us over their worst match
-					int RIWorstMatchRank = R.get(RI).getRanking(R.get(RI).getWorstMatch());
-					int ourRank = R.get(RI).getRanking(SI);
-					if(RIWorstMatchRank > ourRank){ // They prefer us over their worst match
-						//Check if we prefer them over our worst match
-						int rankingForRI = S.get(SI).getRanking(RI);
-						int ourWorstMatchRank = S.get(SI).getRanking(S.get(SI).getWorstMatch());
-						if(ourWorstMatchRank < rankingForRI){
-							return false;
-						}
-						
-						
-						
-					}
-					
-					
-					
-				}
+	private boolean wouldAccept(Participant p, int candidate) {
+		return !p.isFull() || (p.getMaxMatches() > 0
+			&& p.getRanking(candidate) < p.getRanking(p.getWorstMatch()));
+	}
+
+	public boolean determineStability() {
+		for (int i = 0; i < S.size(); i++) {
+			for (int j = 0; j < R.size(); j++) {
+				if (!S.get(i).matchExists(j) && wouldAccept(S.get(i), j)
+						&& wouldAccept(R.get(j), i)) return false;
 			}
-			
-			
-			
-			
 		}
-		
-		
-		
-		
 		return true;
-		
-		
-		
-		
-			
-		
-		
-		
-		
-	} // Calculate if a matching is stable
-	
+	}
+
 	public void print(){ //Print the matching results and statistics
 			if(this.suitorFirst){
 			
@@ -450,7 +350,7 @@ public class SMPSolver {
 			System.out.println("Stable matching? Yes");
 		}
 		else
-			System.out.println("Stable matching? Yes");
+			System.out.println("Stable matching? No");
 		calcRegrets();
 		System.out.printf("Average suitor regret: %.2f\n", this.avgSuitorRegret);
 		System.out.printf("Average receiver regret: %.2f\n" , this.avgReceiverRegret);

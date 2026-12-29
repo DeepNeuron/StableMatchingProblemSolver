@@ -415,157 +415,24 @@ public class Pro5_prasadd5 {
 		return score;
 	}
 
+	private static void rankStudents(School school, ArrayList<Student> students) {
+		Integer[] order = new Integer[students.size()];
+		double[] scores = new double[students.size()];
+		for (int i = 0; i < students.size(); i++) {
+			order[i] = i;
+			Student student = students.get(i);
+			scores[i] = calcStudentScore(school.getAlpha(), student.getGPA(), student.getES());
+		}
+		// Stable sort breaks equal scores in input order, with no skipped ranks.
+		Arrays.sort(order, (a, b) -> Double.compare(scores[b], scores[a]));
+		for (int rank = 0; rank < order.length; rank++)
+			school.setRanking(order[rank], rank + 1);
+	}
+
 	public static boolean assignRankings(ArrayList<Student> S,
 			ArrayList<School> H, int numStudentsAdded, int nSchools) {
-		// Get each student�s school rankings and calculate each school�s
-		// rankings of students, and return whether
-		// or not ranking happened
-		// Even if we got the rank before, we get the rank again.
-
-		// Use nSchools to assign ranking size for Student class in the
-		// following for loop
-		boolean isAlreadyEntered = true;
-		boolean valid = true;
-		if (!didMatchingHappen) {
-			totalSchoolRegret = 0;
-			averageSchoolRegret = 0;
-			averageRegretPerPerson = 0;
-			averageStudentRegret = 0;
-
-			// Let's clear regret for each student
-			for (int i = 0; i < numStudentsAdded; i++) {
-				S.get(i).setRegret(0);
-			}
-		}
-
-		/*
-		 * if (numStudentsAdded <= 0) { System.out.println("");
-		 * System.out.println("ERROR: No students are loaded!");
-		 * System.out.println("");
-		 * 
-		 * return false; } if (nSchools <= 0) { System.out.println("");
-		 * System.out.println("ERROR: No schools are loaded!");
-		 * System.out.println("");
-		 * 
-		 * return false; }
-		 */
-		/*
-		 * for (int i = 0; i < numStudentsAdded; i++) { System.out.println("");
-		 * System.out.println("Student " + S[i].getName() + "'s rankings:");
-		 * S[i].setNSchools(nSchools);
-		 * 
-		 * for (int j = 0; j < nSchools; j++) {
-		 * 
-		 * do { valid = true; int rating = getInteger( ("School " +
-		 * H[j].getName() + ": "), 1, nSchools); isAlreadyEntered =
-		 * isUniqueRank(S, rating, numStudentsAdded, nSchools, i);
-		 * 
-		 * if (!isAlreadyEntered) { valid = false; }
-		 * 
-		 * else { S[i].setRanking(j, rating); valid = true;
-		 * 
-		 * } if (didMatchingHappen) {
-		 * 
-		 * // System.out.println("Pulling out " + i + //
-		 * " and the rankung returned is " + j);
-		 * 
-		 * int currentSchoolRanking = S[i].getRanking(j); //
-		 * System.out.println("The currentSchool rating is " + //
-		 * currentSchoolRanking);
-		 * 
-		 * int studentRegret = currentSchoolRanking - 1; //
-		 * System.out.println("The student " + S[i].getName() + //
-		 * " 's regret is "+ S[i].getRegret()); S[i].setRegret(studentRegret);
-		 * 
-		 * }
-		 * 
-		 * } while (!valid);
-		 * 
-		 * }
-		 * 
-		 * }
-		 */
-
-		// Schools rank students now.
-		for (int schoolsIndex = 0; schoolsIndex < loadedSchoolsNum; schoolsIndex++) {
-
-			double[] scoreArray = new double[numStudentsAdded];
-
-			for (int i = 0; i < numStudentsAdded; i++) {
-				// Populate unsorted score of arrays (arr1 in our diagram)
-				// H[schoolsIndex not 0]
-				scoreArray[i] = calcStudentScore(
-						H.get(schoolsIndex).getAlpha(), S.get(i).getGPA(), S
-								.get(i).getES());
-			}
-			Arrays.sort(scoreArray); // now that the array is sorted, let's loop
-										// through the students again
-			// And compare with the sorted array
-			// loop thru each student again
-
-			for (int j = 0; j < numStudentsAdded; j++) { // Loop through scores
-															// array, compare w
-															// each student
-															// score
-				// by looping through each student and calculating their score
-				// again
-				for (int studentIndex = 0; studentIndex < numStudentsAdded; studentIndex++) { // Loop
-																								// thru
-																								// sorted
-																								// array
-					// Find first element's value/score stored, search and find
-					// out which student it is.
-					// Store the student's index in student objects and assign
-					// it a rank.
-					if (scoreArray[j] == calcStudentScore(H.get(schoolsIndex)
-							.getAlpha(), S.get(studentIndex).getGPA(),
-							S.get(studentIndex).getES())) {
-
-						// System.out.println("The school index is" +
-						// schoolsIndex +
-						// " and student index printed right now is " +
-						// studentIndex + " and the rank is: " +
-						// (numStudentsAdded-j));
-
-						H.get(schoolsIndex).setRanking((studentIndex),
-								(numStudentsAdded - j));
-
-						// THIS WORKS!!!
-						// System.out.println( H[schoolsIndex].getName() +
-						// "'s rank for student " + studentIndex + " is " +
-						// (numStudentsAdded-j));
-
-						// int studentRegret =
-						// S[studentIndex].getRanking(schoolsIndex);
-						// updateStudentRegret(S,studentIndex, studentRegret);
-
-						// int schoolRegret =
-						// H[schoolsIndex].getRanking(studentIndex);
-						// updateSchoolRegret(H, schoolsIndex, schoolRegret);
-
-					}
-					if (didMatchingHappen) {
-						// updateSchoolRegret (H, schoolsIndex, schoolRegret);
-
-						int currentStudentRanking = H.get(schoolsIndex)
-								.getRanking(studentIndex);
-						int schoolRegret = currentStudentRanking - 1;
-
-						H.get(schoolsIndex).setRegret(schoolRegret);
-						// System.out.println("School1 " +
-						// H[schoolsIndex].getName() + " 's regret is" +
-						// schoolRegret);
-
-					}
-
-				}
-			}
-
-		}
-
-		System.out.println("");
+		for (School school : H) rankStudents(school, S);
 		return true;
-
 	}
 
 	public static void displayEditMenu() {
@@ -854,75 +721,7 @@ public class Pro5_prasadd5 {
 					getInteger("Maximum number of matches: ", 1,
 							Integer.MAX_VALUE));
 
-			double[] scoreArray = new double[numStudentsAdded];
-
-			for (int i = 0; i < numStudentsAdded; i++) {
-				// Populate unsorted score of arrays (arr1 in our diagram)
-				scoreArray[i] = calcStudentScore(H.get(schoolIndToEdit - 1)
-						.getAlpha(), S.get(i).getGPA(), S.get(i).getES());
-			}
-			Arrays.sort(scoreArray); // now that the array is sorted, let's loop
-										// through the students again
-			// And compare with the sorted array
-			// loop thru each student again
-
-			for (int j = 0; j < numStudentsAdded; j++) { // Loop through scores
-															// array, compare w
-															// each student
-															// score
-				// by looping through each student and calculating their score
-				// again
-				for (int studentIndex = 0; studentIndex < numStudentsAdded; studentIndex++) { // Loop
-																								// thru
-																								// sorted
-																								// array
-					// Find first element's value/score stored, search and find
-					// out which student it is.
-					// Store the student's index in student objects and assign
-					// it a rank.
-					if (scoreArray[j] == calcStudentScore(
-							H.get(schoolIndToEdit - 1).getAlpha(),
-							S.get(studentIndex).getGPA(), S.get(studentIndex)
-									.getES())) {
-
-						// System.out.println("The school index is" +
-						// schoolsIndex +
-						// " and student index printed right now is " +
-						// studentIndex + " and the rank is: " +
-						// (numStudentsAdded-j));
-
-						H.get(schoolIndToEdit - 1).setRanking((studentIndex),
-								(numStudentsAdded - j));
-						int currentStudentRanking = H.get(schoolIndToEdit - 1)
-								.getRanking(studentIndex);
-						int schoolRegret = currentStudentRanking - 1;
-
-						if (didMatchingHappen) {
-							H.get(schoolIndToEdit - 1).setRegret(schoolRegret);
-							// updateSchoolRegret (H, schoolIndToEdit-1,
-							// schoolRegret);
-						}
-						// System.out.println("School1 " +
-						// H[schoolIndToEdit-1].getName() + " 's regret is" +
-						// schoolRegret);
-
-						// THIS WORKS!!!
-						// System.out.println( H[schoolsIndex].getName() +
-						// "'s rank for student " + studentIndex + " is " +
-						// (numStudentsAdded-j));
-
-						// int studentRegret =
-						// S[studentIndex].getRanking(schoolsIndex);
-						// updateStudentRegret(S,studentIndex, studentRegret);
-
-						// int schoolRegret =
-						// H[schoolsIndex].getRanking(studentIndex);
-						// updateSchoolRegret(H, schoolsIndex, schoolRegret);
-
-					}
-
-				}
-			}
+			rankStudents(H.get(schoolIndToEdit - 1), S);
 
 			/*
 			 * if(rankingsSet){
@@ -1094,6 +893,11 @@ public class Pro5_prasadd5 {
 
 	// Check that the conditions to proceed with matching are satisfied.
 
+	private static String lowerWins(double studentOpt, double schoolOpt) {
+		if (studentOpt == schoolOpt) return "TIE";
+		return studentOpt < schoolOpt ? "Student-opt" : "School-opt";
+	}
+
 	public static void main(String[] args) {
 		String OptionChosen = "";
 
@@ -1126,6 +930,11 @@ public class Pro5_prasadd5 {
 				}
 
 				if (OptionChosen.equalsIgnoreCase("L")) {
+					totalNumMatches = 0;
+					numStudentsAdded = loadedSchoolsNum = 0;
+					schoolArrayList.clear();
+					GSS.reset();
+					GSH.reset();
 
 					didRankingHappen = false;
 
@@ -1162,17 +971,17 @@ public class Pro5_prasadd5 {
 								.getMaxMatches();
 
 					}
-					for (int j = 0; j < schoolArrayList.size(); j++) {
-						totalNumMatches += schoolArrayList.get(j)
-								.getMaxMatches();
-					}
-
 				}
 				if (OptionChosen.equalsIgnoreCase("E")) {
 
 					editData(studentArrayList, schoolArrayList,
 							numStudentsAdded, loadedSchoolsNum,
 							didRankingHappen);
+					GSS.setMatchesExist(false);
+					GSH.setMatchesExist(false);
+					for (Student student : studentArrayList) student.clearMatches();
+					for (School school : schoolArrayList) school.clearMatches();
+					assignRankings(studentArrayList, schoolArrayList, loadedStudents, loadedSchools);
 					if (studentArrayList.size() != 0
 							|| schoolArrayList.size() != 0) {
 						updateParticipants(GSS, GSH, studentArrayList,
@@ -1192,50 +1001,16 @@ public class Pro5_prasadd5 {
 
 					// boolean canMatchingProceed = GSS.matchingCanProceed();
 
-					long start = System.currentTimeMillis();
-
-					System.out.println("");
-					System.out.println("STUDENT-OPTIMAL MATCHING");
-					boolean matchingCanProceed = GSS.matchingCanProceed();
-					if (matchingCanProceed) {
-						boolean didMatchingHappen1 = GSS.match();
-						System.out.println("");
+					System.out.println("\nSTUDENT-OPTIMAL MATCHING");
+					if (GSS.match()) {
 						GSS.print();
+						System.out.println(totalNumMatches + " matches made in " + GSS.getTime() + "ms!");
 					}
-					long elapsedTime = System.currentTimeMillis() - start;
-					if (matchingCanProceed) {
-
-						System.out.println(totalNumMatches
-								+ " matches made in " + elapsedTime + "ms!");
-						System.out.println("");
-					}
-
-					long start1 = System.currentTimeMillis();
-
-					System.out.println("SCHOOL-OPTIMAL MATCHING");
-
-					boolean matchingCanProceed2 = GSH.matchingCanProceed();
-					if (matchingCanProceed2) {
-						boolean didMatchingHappen1 = GSH.match();
-						System.out.println("");
+					System.out.println("\nSCHOOL-OPTIMAL MATCHING");
+					if (GSH.match()) {
 						GSH.print();
+						System.out.println(totalNumMatches + " matches made in " + GSH.getTime() + "ms!");
 					}
-					long elapsedTime2 = System.currentTimeMillis() - start;
-					if (matchingCanProceed) {
-
-						System.out.println(totalNumMatches
-								+ " matches made in " + elapsedTime + "ms!");
-						System.out.println("");
-					}
-					if (studentArrayList.size() != 0
-							&& schoolArrayList.size() != 0) {
-						updateParticipants(GSS, GSH, studentArrayList,
-								schoolArrayList);
-					}
-
-					// didMatchingHappen = GSH.match();
-					// boolean didMatchingHappen2 =
-
 				}
 
 				if (OptionChosen.equalsIgnoreCase("P")) {
@@ -1308,39 +1083,19 @@ public class Pro5_prasadd5 {
 					// do this if matches happened other wise say
 					// "no! and return"
 
-					if (GSS.matchesExist() && studentArrayList.size() != 0
+					if (GSS.matchesExist() && GSH.matchesExist() && studentArrayList.size() != 0
 							&& schoolArrayList.size() != 0) {
 						copyAllMatches(GSS, studentArrayList, schoolArrayList);
 						copyAllMatches(GSH, schoolArrayList, studentArrayList);
 						updateParticipants(GSS, GSH, studentArrayList,
 								schoolArrayList);
-						String stabilityWinner = "";
-						String avgSchoolWinner = "";
-						String avgStudentWinner = "";
-						String avgTotalWinner = "";
-						String timeWinner = "School-opt";
 						String winner = "WINNER";
-						if (GSS.getAvgReceiverRegret() < GSH
-								.getAvgSuitorRegret()) {
-							avgSchoolWinner = "Student-opt";
-						} else
-							avgSchoolWinner = "School-opt";
-						if (GSS.getAvgSuitorRegret() < GSH
-								.getAvgReceiverRegret()) {
-							avgStudentWinner = "School-opt";
-						} else
-							avgStudentWinner = "Student-opt";
-						if (GSS.getAvgTotalRegret() < GSH.getAvgTotalRegret()) {
-							avgTotalWinner = "Student-opt";
-						} else
-							avgTotalWinner = "School-opt";
-						if (GSS.isStable() && GSH.isStable()) {
-							stabilityWinner = "TIE";
-						}
-						if (GSS.isStable() && !GSH.isEveryoneMatched()) {
-							stabilityWinner = "School-opt";
-						} else
-							stabilityWinner = "Student-opt";
+						String stabilityWinner = GSS.isStable() == GSH.isStable() ? "TIE"
+								: (GSS.isStable() ? "Student-opt" : "School-opt");
+						String avgSchoolWinner = lowerWins(GSS.getAvgReceiverRegret(), GSH.getAvgSuitorRegret());
+						String avgStudentWinner = lowerWins(GSS.getAvgSuitorRegret(), GSH.getAvgReceiverRegret());
+						String avgTotalWinner = lowerWins(GSS.getAvgTotalRegret(), GSH.getAvgTotalRegret());
+						String timeWinner = lowerWins(GSS.getTime(), GSH.getTime());
 
 						System.out.println("");
 						System.out

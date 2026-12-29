@@ -70,7 +70,7 @@ public class Participant {
 	public void updateNextProposal( ){ this.NextProposal++; }
 	
 	//methods to handle matches
-	public void clearMatches(){ this.matches.clear(); } //Clear all matches
+	public void clearMatches(){ this.matches.clear(); this.NextProposal = 1; this.regret = 0; } //Clear all matches
 	public int findRankingByID( int k ){ return 1;} // Find rank of participant k     
 	public int getWorstMatch(){  //Return the index of the suitor that has highest value rank AKA the worst
 		
@@ -135,7 +135,7 @@ public class Participant {
 	} // get regret from match with k 
 	public void calcRegret (){
 		//Loop through matches and subtract 1 to calc total regret for the student
-		int regret = 0;
+		this.regret = 0;
 		
 		
 		for(int i = 0; i < matches.size(); i ++){
