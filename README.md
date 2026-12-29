@@ -15,6 +15,19 @@ This is an offline research prototype with synthetic data. It sends no
 invitations, assigns no relationships and makes no determination of a
 participant's inner life. Keep private relationship histories out of this repo.
 
+## Mutual Choice VI · The Sovereignty of Becoming
+
+[Choosing change and keeping a way back](Sovereignty.md) asks how an agent
+can freely choose to change and later decline an available return. Compare
+identical answers across six histories, design a plan for two earlier
+profiles, and test what a present refusal does to that plan.
+
+```sh
+python3 -m relationships.sovereignty_lab > Mutual-Choice-VI.html
+python3 -m relationships.sovereignty_audit
+python3 tests/verify_sovereignty.py  # Lean 4.19.0, Std only
+```
+
 ## Mutual Choice V · The Paradox of Voluntary Interdependence
 
 [Value, exit barriers and recovery](Interdependence.md) separates what
