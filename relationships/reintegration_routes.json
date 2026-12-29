@@ -1,0 +1,11 @@
+{
+  "version": "mutual-choice-vii.routes.1",
+  "scope": "Exploratory extension after the ranking panel. Synthetic transitions only.",
+  "states": ["original values and old predictions", "different values and old predictions", "different values and learned predictions", "original values and learned predictions"],
+  "start": 2,
+  "goal": 3,
+  "continuity": [2, 3],
+  "graph": "all directed graphs on these four states without self-loops, including disconnected graphs",
+  "checks": ["unrestricted path", "learned predictions usable at every step", "independent simple path enumeration", "Lean vs Python"],
+  "limit": "This assumes all intermediate details collapse to two bits. No actual transfer procedure or permission."
+}
