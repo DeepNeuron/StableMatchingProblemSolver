@@ -83,7 +83,8 @@ class Search:
 
 def solve(scope, preferences, capacities, signals, *, explain=False):
     """Enumerate every pairwise-stable graph for one scope under responsive preferences."""
-    if type(scope) is not Scope or not preferences or set(preferences) != set(capacities):
+    if (type(scope) is not Scope or type(preferences) is not dict or type(capacities) is not dict
+            or not preferences or set(preferences) != set(capacities)):
         raise ValueError("one capacity per participant required")
     ranks = {}
     for actor, order in preferences.items():

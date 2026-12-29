@@ -1,3 +1,4 @@
+from collections import Counter
 from dataclasses import replace
 from itertools import combinations, permutations, product
 from pathlib import Path
@@ -74,6 +75,7 @@ class ChoiceTests(unittest.TestCase):
         people = "abcd"
         signals = everyone(people)
         orders = [list(permutations(q for q in people if q != p)) for p in people]
+        counts = Counter()
         for profile in product(*orders):
             pref = dict(zip(people, profile))
             expected = set()
@@ -85,8 +87,10 @@ class ChoiceTests(unittest.TestCase):
                     expected.add((("a",mate), (x,y)))
             result = solve(S, pref, dict.fromkeys(people,1), signals, explain=True)
             self.assertEqual(set(result.stable), expected)
+            counts[len(expected)] += 1
             self.assertEqual(result.feasible_count, 10)
             self.assertEqual(len(result.witnesses), 10-len(expected))
+        self.assertEqual(counts, {0:48, 1:1098, 2:150})
 
 
 class DialogueTests(unittest.TestCase):
@@ -136,3 +140,15 @@ class ObservatoryTests(unittest.TestCase):
         with patch.object(Path, "read_bytes", return_value=b'{}'):
             with self.assertRaisesRegex(ValueError, "pin mismatch"):
                 fingerprint({}, consent=True)
+
+
+class PlaygroundTests(unittest.TestCase):
+    def test_demo_uses_the_engine(self):
+        from relationships.playground import SCENARIOS, make_case, circles, render
+        for scenario in SCENARIOS:
+            rows = make_case(scenario)[-1]
+            self.assertEqual(len(rows), 75)
+            self.assertEqual([k for k,v in rows.items() if v == "mutual-interest"],
+                             ["yes/yes/clear"])
+        self.assertEqual(len(circles()), 8)
+        self.assertNotIn("/*DATA*/null", render())
