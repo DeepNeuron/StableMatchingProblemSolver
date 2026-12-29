@@ -94,6 +94,15 @@ def evaluate(rows, predict, base, bins):
                     for m,s,k in groups]}
 
 
+def pilot_increment(rows, before, after):
+    """Exploratory paired difference, conditional on this one training fit."""
+    values = [(after(r)-r.target)**2 - (before(r)-r.target)**2 for r in rows]
+    n = len(values)
+    mean = sum(values)/n
+    return {"after_minus_before":mean,
+            "paired_se":sqrt(sum((d-mean)**2 for d in values)/(n*(n-1)))}
+
+
 def run():
     plan = exam()["forecast"]
     train = generate(*plan["train"])
@@ -105,6 +114,8 @@ def run():
         rows = generate(*params, regime)
         report["holdouts"][regime] = {
             "n":len(rows), "rate":sum(x.target for x in rows)/len(rows),
+            "exploratory_pilot":{mask:pilot_increment(rows,models[mask],models[mask+"P"])
+                                 for mask in ("HGESK","HESK")},
             "scores":{mask or "base":evaluate(rows, f, base, plan["calibration_bins"])
                       for mask,f in models.items()}}
     return report

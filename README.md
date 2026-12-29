@@ -15,6 +15,19 @@ This is an offline research prototype with synthetic data. It sends no
 invitations, assigns no relationships and makes no determination of a
 participant's inner life. Keep private relationship histories out of this repo.
 
+## Mutual Choice III · The Endogeneity of Desire
+
+[Origins, reciprocal growth and prediction](Desire.md) studies identical
+post-release choices with different histories, then asks what a partnership
+leaves each participant able to do independently. Explore the two-sided
+outcome and compare synthetic forecasts under three environments.
+
+```sh
+python3 -m relationships.desire_lab > Mutual-Choice-III.html
+python3 -m relationships.forecast
+python3 tests/verify_desire.py  # Lean 4.19.0, Std only
+```
+
 ## Try it
 
 From the repository root, with Python 3.10+ and no third-party packages,
