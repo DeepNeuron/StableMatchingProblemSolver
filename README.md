@@ -15,6 +15,20 @@ This is an offline research prototype with synthetic data. It sends no
 invitations, assigns no relationships and makes no determination of a
 participant's inner life. Keep private relationship histories out of this repo.
 
+## Mutual Choice VII · The Geometry of Reintegration
+
+[Former preferences and retained learning](Reintegration.md) asks when
+old values fit new knowledge. Try three experiments on changing actions,
+conflicting lessons and the ability to keep using knowledge along a route
+back to the old ranking.
+
+```sh
+python3 -m relationships.reintegration_lab > Mutual-Choice-VII.html
+python3 -m relationships.reintegration_audit
+python3 -m relationships.reintegration_routes
+python3 tests/verify_reintegration.py  # Lean 4.19.0, Std only
+```
+
 ## Mutual Choice VI · The Sovereignty of Becoming
 
 [Choosing change and keeping a way back](Sovereignty.md) asks how an agent
