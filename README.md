@@ -159,12 +159,16 @@ break ties in input order. This deterministic convention can affect outcomes.
 Rank regret here measures summed rank offsets per participant in the school
 exercise only.
 
-## Research direction
+## Mutual Choice II · The Identifiability of Voluntary Attachment
 
-A next experiment could compare two synthetic relationships with identical
-pairings, declared satisfaction and time together. Give only one a meaningful
-opportunity to refuse or change course. Freeze which observations are visible
-to each observer before revealing the alternatives. Test whether an observer
-can distinguish freely renewed cooperation from persistence under constraint.
-Score the observer's uncertainty, leave participants unranked, and retain
-the possibility that the evidence cannot distinguish the two worlds.
+Can the same public history reflect a genuine preference to stay and a
+decision to stay only because departure is penalized? [The second study](Attachment.md)
+gives matched counterexamples, an exact observer analysis and a separate
+review of rescue and last-provider obligations. It leaves the original
+choice gates intact.
+
+```sh
+python3 -m relationships.attachment_lab > Mutual-Choice-II.html
+python3 -m relationships.attachment
+python3 tests/verify_lean.py  # Lean 4.19.0 on PATH, standard library only
+```

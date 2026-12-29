@@ -1,0 +1,23 @@
+{
+  "version": "mutual-choice-ii.1",
+  "domain": "synthetic renewals only",
+  "gain": [-1, 0, 1, 2, 3, 4],
+  "each_cost": [0, 1],
+  "windows": ["now", "later"],
+  "rule": "renew iff departure gain <= sum of costs",
+  "channels": ["total_now", "ordinary_now", "total_later", "ordinary_later", "protected_renewal"],
+  "targets": ["exposed", "pivotal"],
+  "attacks": ["late_only", "nonpivotal", "handoff", "masked_penalty", "missing_record"],
+  "rescue_controls": [
+    "99 rescues do not promise a hundredth",
+    "capability transfer cannot override refusal",
+    "discretionary refusal and independent commitments coexist",
+    "lost capacity cannot be restored by past success",
+    "obstructed substitutes trigger independent review",
+    "third-party risk cannot purchase priority",
+    "an independence path remains optional",
+    "no behavioral dossier is needed",
+    "small debits can exhaust the budget",
+    "verified replacement ends last-provider status without erasing handoff"
+  ]
+}
