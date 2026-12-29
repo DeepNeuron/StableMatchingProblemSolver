@@ -1,0 +1,31 @@
+{
+  "version": "mutual-choice-vi.1",
+  "scope": "Synthetic values and records only. No capture, intervention, or inference about people.",
+  "preference": {
+    "margins": [-2, -1, 0, 1, 2],
+    "experience_values": [0, 1, 2, 3],
+    "return_costs": [0, 1, 3],
+    "boolean_factors": ["free_entry", "free_review", "return_available"],
+    "observations": ["entry_yes", "return_no"],
+    "primary": "entry freely chosen, return available, free review and strict refusal even with zero cost",
+    "strong": "primary plus initially negative steady-state margin",
+    "ties": "never count as strict"
+  },
+  "memory": {
+    "fields": ["pace", "feedback", "workspace"],
+    "overwritten": [["pace", "feedback"], ["pace", "workspace"]],
+    "locations": ["local", "left", "right"],
+    "local_capacity": 1,
+    "budgets": [0, 1, 2, 3, 4, 5, 6, 7],
+    "failures": {
+      "online": [[]],
+      "single": [[], ["left"], ["right"]],
+      "shared": [[], ["left"], ["right"], ["left", "right"]]
+    },
+    "cost": "one per authorized versioned field copy",
+    "targets": ["origin after first change", "origin after both changes", "middle after both changes"],
+    "privacy": "never retain a disallowed version, discard revoked copies, no raw participant data"
+  },
+  "controls": ["unchanged preferences", "cost-only refusal", "blocked return", "coerced entry", "identical answers", "unknown agency", "stale permission", "cross-target permission", "later withdrawal", "field-wise but not joint feasibility", "common outage", "lost earlier version", "erased record", "profile match with different history"],
+  "independent_checks": ["enumerate hidden histories by observation class", "enumerate all storage layouts", "compare sharp bound", "Lean vs Python"]
+}
