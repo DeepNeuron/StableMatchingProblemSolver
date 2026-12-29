@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mutual Choice X · The Co-Evolution of Meaning</title>
+<style>/*SHARED*/
+h1{font-size:clamp(36px,6vw,59px)}h2{margin-top:16px}.card{min-width:0}
+button{font-weight:600}button:hover:not(:disabled){box-shadow:0 0 0 2px #cf8e68}
+button:disabled{opacity:.5;cursor:default}nav button:hover{box-shadow:none}
+.controls,.path,#map{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.a,.b,code{color:white;border:none;background:#22645c;padding:9px 15px;border-radius:7px}
+.b{background:#a44328}code{font:600 14px monospace;padding:6px 9px}
+.path{align-items:center;min-height:30px;gap:4px}label{padding:4px 0}
+#lamps{display:flex;justify-content:space-around;gap:12px;margin:20px 0 16px;text-align:center}
+.bulb{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:10px auto;background:#dbe7e2;border:6px double #77948a;font:24px Georgia,serif}
+.on{background:#ffce71;color:#63331d;border-color:#a44328;box-shadow:0 0 24px #fac15875}
+.verdict{font:24px/1.25 Georgia,serif;color:#924225}
+#rows{margin:14px 0} .tiles{display:flex;gap:5px;margin:4px 0 14px}
+.tile{flex:1;padding:8px 0;text-align:center;font:600 16px monospace;border-radius:6px}
+.tile small{font:12px monospace;color:inherit;margin-bottom:7px}
+#map code{background:#e1eee6;color:#174f46}
+#bars{margin:20px 0}.track{height:14px;border-radius:6px;background:#e3e6dc;margin:8px 0 16px;overflow:hidden}
+.track div{height:100%;background:#22645c}.track:last-child div{background:#a44328}
+@media(max-width:480px){nav{gap:10px}nav button{font-size:13px}.tiles{gap:3px}
+header span{max-width:106px}.controls button{padding:9px 12px}}
+</style></head><body><main>
+<header><b><svg width="40" height="27" viewBox="0 0 40 27" fill="none" stroke-width="2.4" aria-hidden="true"><circle cx="13" cy="13" r="11" stroke="#34766a"/><circle cx="27" cy="13" r="11" stroke="#b34e32"/><path d="M20 9v8m-4-4h8" stroke="#183636"/></svg> Mutual Choice X</b><span>Offline · Synthetic lab</span></header>
+<h1>The Co-Evolution <i>of Meaning</i></h1>
+<p>Two agents each hold one switch. The same two lamps stay dark for every experiment either agent can run alone. Can they invent a distinction together?</p>
+<nav aria-label="Experiments"><button>01 · Experiment</button><button>02 · Vocabulary</button><button>03 · Depth</button></nav>
+<div id="picker"><label for="world">Choose a hidden mechanism</label><select id="world"></select></div>
+<section>
+<div class="grid">
+<div class="card"><h3>Try a sequence</h3>
+<p>Each action runs on both starting situations. Try A repeatedly, reset, then let B take the next turn after A.</p>
+<div class="controls"><button class="a" id="a">A acts</button><button class="b" id="b">B acts</button><button id="clear">Reset</button></div>
+<div class="eyebrow">Actions so far</div><div class="path" id="path"></div>
+<button id="show">Run a separating test</button></div>
+<div class="card" aria-live="polite"><div class="eyebrow">Observed cues</div><div id="lamps"></div><p class="verdict" id="answer"></p><small id="hint"></small></div>
+</div>
+<div class="card"><h3>The skeptical control</h3><p id="control"></p>
+<button id="see">Compare the vocabularies →</button></div>
+</section>
+<section hidden>
+<h2>What could each agent say before?</h2>
+<p>Every row groups starts that look identical to that observer. The small number identifies the start. Equal letters within one row mean the observer sees the same category.</p>
+<div class="grid"><div class="card"><div id="rows"></div><small>Pooling retains every individual experiment. Joint testing also allows handoffs.</small></div>
+<div class="card"><div class="eyebrow">Distinctions beyond pooling</div><p class="verdict" id="gain"></p>
+<p id="cost"></p><div class="eyebrow">Tests that shaped the vocabulary</div><div id="tests" class="path"></div>
+<h3>BRIDGE dictionary</h3><div id="map"></div><small>Each agent builds a local vocabulary from the same observations. A dictionary aligns their predictions. It cannot establish identical experiences.</small></div></div>
+<div class="card"><h3>What if one agent had both switches?</h3><p>The same algorithm run by one controller with both switches reproduces the result at the same cost. Access to a new sequence is the decisive resource.</p></div>
+</section>
+<section hidden>
+<h2>How long can a difference stay hidden?</h2>
+<p>A countdown falls by one when A acts on an even number or B acts on an odd one. Only zero lights a lamp. A wrong turn leaves the count unchanged.</p>
+<div class="grid"><div class="card"><label for="depth">Shortest separating sequence</label>
+<input id="depth" type="range" min="2" max="12" value="6">
+<div class="line"><b id="d"></b><span>Required actions</span></div>
+<div id="route" class="path"></div>
+<div class="controls"><button class="a" id="next">Take one turn</button><button id="finish">Finish</button><button id="reset">Reset</button></div>
+</div><div class="card" aria-live="polite"><div class="eyebrow">Examiner view · hidden counters</div><div id="bars"></div><p class="verdict" id="result"></p></div></div>
+<div class="card"><h3>One handoff can still reveal the possibility</h3><p>Try the easier pair of starts 2 and 3. A then B separates them. Seeing that a system permits a new distinction can take far fewer turns than resolving the particular pair you care about.</p></div>
+</section>
+<footer><span>Mutual Choice · X</span><span>Deterministic model · No personal data</span></footer></main>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id), nav=[...document.querySelectorAll("nav button")];
+let w,word="",step=0;
+function tab(i){
+ nav.forEach((button,j)=>button.setAttribute("aria-pressed",i===j));
+ document.querySelectorAll("section").forEach((s,j)=>s.hidden=i!==j);
+ el("picker").hidden=i===2;
+}
+nav.forEach((b,i)=>b.onclick=()=>tab(i));
+function play(model,sequence){
+ return model.pair.map(x=>[...sequence].reduce((s,a)=>model[a][s],x));
+}
+const chip=s=>'<code class="'+s.toLowerCase()+'">'+s+'</code>';
+function experiment(){
+ const lights=play(w,word).map(x=>w.cue[x]);
+ el("path").innerHTML=[...word].map(chip).join("")||"No actions yet";
+ el("lamps").innerHTML=lights.map((on,i)=>'<div>Start '+w.pair[i]+'<div class="bulb '+(on?'on':'')+'">'+(on?'On':'Off')+'</div></div>').join("");
+ el("answer").textContent=lights[0]!==lights[1]?"A new distinction is visible.":"The two cues agree.";
+ el("hint").textContent=!w.witness?"No sequence can separate these starts.":lights[0]!==lights[1]?"Neither solo archive can explain this split.":"A match here leaves other sequences open.";
+ el("show").disabled=!w.witness;
+ el("a").disabled=el("b").disabled=word.length>=24;
+}
+function vocabulary(){
+ el("rows").innerHTML=w.levels.map((row,i)=>'<b>'+["A alone","B alone","Pooled archives","Joint experiments"][i]+' · '+new Set(row).size+'</b><div class="tiles">'+row.map((v,x)=>'<div class="tile" style="background:hsl('+(155+v*49)%360+' 41% 85%)"><small>'+x+'</small>'+String.fromCharCode(65+v)+'</div>').join("")+'</div>').join("");
+ el("gain").textContent=w.status==="joint gain"?"One additional category":"Pooling already suffices";
+ el("cost").textContent="The group ran "+w.cost[0]+" reset trials using "+w.cost[1]+" actions, including the checks needed to stop.";
+ el("tests").innerHTML=w.tests.map(t=>chip(t||"Now")).join("");
+ el("map").innerHTML=w.dictionary.map(([a,b])=>'<code>'+a+' → '+b+'</code>').join("");
+}
+function choose(){
+ w=data.cases[el("world").selectedIndex];word="";
+ el("control").textContent=el("world").selectedIndex<2?"Switch between the linked world and its isolated twin. Every solo record from all eight starts is identical across worlds. Only the linked world allows a fifth category.":"These are the smallest examples. Four starts suffice when order matters. Five are necessary when A then B always has the same effect as B then A.";
+ experiment();vocabulary();
+}
+function depth(){
+ const d=+el("depth").value,m=data.delay[d-2],route=m.witness;
+ el("d").textContent=step+" of "+d;
+ el("route").innerHTML=[...route].map((a,i)=>'<span style="opacity:'+(i<step?1:0.48)+'">'+chip(a)+'</span>').join("");
+ const counters=play(m,route.slice(0,step));
+ el("bars").innerHTML=counters.map((x,i)=>'<b>Start '+m.pair[i]+' · '+x+' remaining · '+(x?'Off':'On')+'</b><div class="track"><div style="width:'+100*x/(d+1)+'%"></div></div>').join("");
+ el("next").disabled=el("finish").disabled=step===d;
+ el("result").textContent=step===d?"First separation on turn "+d+".":"Every sequence shorter than "+d+" leaves both dark.";
+}
+el("world").innerHTML=data.cases.map(w=>'<option>'+w.title+'</option>').join("");
+el("world").onchange=choose;
+for(const a of "AB")el(a.toLowerCase()).onclick=()=>{word+=a;experiment()};
+el("show").onclick=()=>{word=w.witness;experiment()};
+el("clear").onclick=()=>{word="";experiment()};
+el("see").onclick=()=>{tab(1);nav[1].focus()};
+el("depth").oninput=el("reset").onclick=()=>{step=0;depth()};
+el("next").onclick=()=>{step++;depth()};
+el("finish").onclick=()=>{step=+el("depth").value;depth()};
+choose();depth();tab(0);
+</script></body></html>

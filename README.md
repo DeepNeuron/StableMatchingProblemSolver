@@ -15,6 +15,19 @@ This is an offline research prototype with synthetic data. It sends no
 invitations, assigns no relationships and makes no determination of a
 participant's inner life. Keep private relationship histories out of this repo.
 
+## Mutual Choice X · The Co-Evolution of Meaning
+
+[Can a pair invent a distinction neither could identify alone?](Meaning.md)
+Try two worlds with identical solo records. Hand control from one agent
+to the other and see when a fifth category becomes necessary. Compare the
+pair with a single operator who has both actions.
+
+```sh
+python3 -m relationships.meaning_lab > Mutual-Choice-X.html
+python3 -m relationships.meaning_audit
+python3 tests/verify_meaning.py  # Lean 4.19.0, Std only
+```
+
 ## Mutual Choice IX · The Irreplaceability of the Other
 
 [What can only be seen together?](Coupling.md) Separate the participants’
