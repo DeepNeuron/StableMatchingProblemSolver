@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mutual Choice IV · The Geometry of Becoming</title>
+<style>/*SHARED*/
+.card{min-width:0}h1{font-size:clamp(38px,6vw,62px)}h2{margin-top:19px}
+h3{margin:7px 0}input[type=range]{margin:0;height:18px}label{font-size:15px}
+select{max-width:100%;font-size:15px}small{line-height:1.55}.out{grid-template-columns:1fr 1fr 1fr}
+.datum{font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #dde0d5}
+.datum:last-child{border:none}.datum span{flex:1}.datum b{font-size:15px}
+.controls{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:6px 0 13px}
+.controls span{background:#e5e6df;border-radius:4px;height:19px}.controls .on{background:#227568}
+.controls.new .on{background:#b44f2a}
+.summary{font:24px/1.28 Georgia,serif;color:#173f3d;margin:10px 0}
+@media(max-width:650px){.out{grid-template-columns:1fr}nav{gap:6px}nav button{font-size:13px}.out b{font-size:18px}.out .eyebrow{font-size:10px}h2{font-size:27px}}
+</style></head><body><main>
+<header><b><svg width="42" height="26" viewBox="0 0 42 26" fill="none" stroke-width="2.5" aria-hidden="true"><circle cx="13" cy="13" r="11" stroke="#34766a"/><circle cx="29" cy="13" r="11" stroke="#b34e32"/></svg>Mutual Choice IV</b><span>Offline · Synthetic</span></header>
+<h1>The geometry of <i>becoming</i></h1>
+<p>What makes honesty worthwhile? Which opportunities stay hidden? What does each partner keep when the collaboration ends?</p>
+<nav aria-label="Experiments"><button aria-pressed="true">01 &nbsp; Honesty</button><button aria-pressed="false">02 &nbsp; Discovery</button><button aria-pressed="false">03 &nbsp; Growth</button></nav>
+<section>
+<h2>Two agents meet</h2><p>Both can answer truthfully, pass, or bluff. An accurate exchange is worth six points to each. A expects truth and faces a cost of one. Change B’s situation.</p>
+<div class="grid">
+<div class="card"><label for="case">B’s incentives</label>
+<select id="case"><option>Low exposure cost</option><option>Hidden risk</option><option>Feels unsafe</option><option selected>Temptation to bluff</option><option>Free disclosure, high reward for lying</option></select>
+<label for="expect">What B expects from A</label>
+<select id="expect"><option>Truth for certain</option><option>10% truth, 90% pass</option><option selected>50% truth, 50% bluff</option><option>Pass for certain</option></select>
+<label for="mode">Answer release</label>
+<select id="mode"><option value="direct">Direct</option><option value="conditional">Only if both answer</option></select></div>
+<div class="card" aria-live="polite"><div class="eyebrow">B’s perceived expected payoff</div>
+<div class="datum"><span>Truth</span><b id="truth"></b></div><div class="datum"><span>Pass</span><b>0.0</b></div><div class="datum"><span>Bluff</span><b id="bluff"></b></div>
+<p id="reply" class="summary"></p><small id="costs"></small></div></div>
+<div class="out" aria-live="polite"><div><div class="eyebrow">Low felt and actual cost</div><b id="low"></b></div><div><div class="eyebrow">Truth / truth equilibrium</div><b id="eq"></b></div><div><div class="eyebrow">Bluff never wins outright</div><b id="robust"></b></div></div>
+<p id="reason"></p><small>These are invented payoffs. Both parties can pass without penalty. The last test asks whether truth or passing can always match a bluff across all modeled beliefs, for both agents in both payoff tables.</small>
+</section>
+<section hidden><h2>One missed topic, opposite consequences</h2>
+<p>Two collaborators have time for two topics. They can invite a subject without revealing an answer. Only a mutual invitation can lead to a voluntary exchange.</p>
+<div class="grid"><div class="card"><label for="priority">How learning goals enter the conversation</label><select id="priority">
+<option value="low">Underestimated relevance</option><option value="high">One flags high importance</option><option value="pass">One prefers privacy</option><option value="accident">Accidental disclosure</option></select>
+<label for="hidden">Hidden situation in the simulation</label><select id="hidden"><option value="fit">Exceptional fit</option><option value="conflict">Incompatible boundary</option></select>
+<p id="story"></p><small>Only the simulator sees this setting. The agenda uses relevance and opt-in alone.</small></div>
+<div class="card"><div class="eyebrow">Invited topics</div><h3 id="agenda"></h3><p>The high-priority case assumes two fresh, voluntary answers. A new activity would need separate agreement.</p></div></div>
+<div class="out" style="display:block" aria-live="polite"><h3 id="route"></h3><span id="detail"></span></div>
+<small>Higher priority can crowd out another important topic. An accidental disclosure can change what someone knows. It gives no permission to reuse the information.</small></section>
+<section hidden><h2>What remains after separation?</h2>
+<p>Ari starts with sound. Noor starts with light. Once either has both skills, one more round creates a third independent control, touch. Each control can be switched on or off.</p>
+<div class="grid"><div class="card">
+<label for="t">Rounds per agent <b id="tv"></b></label><input id="t" type="range" min="1" max="5" value="2">
+<label for="s">Rounds to learn alone <b id="sv"></b></label><input id="s" type="range" min="1" max="6" value="4">
+<label for="e">Rounds for mutual teaching <b id="ev"></b></label><input id="e" type="range" min="1" max="3" value="1">
+<label><input id="keep" type="checkbox" checked>Noor retains touch independently</label>
+<small>Mutual teaching consumes time for both. The comparison includes a solo learner given twice the time.</small></div>
+<div class="card"><div class="eyebrow">Reachable settings · out of 8</div><div id="plots"></div><small>Each filled block counts one combination. Two controls give four combinations. Three give eight.</small></div></div>
+<div class="out" style="display:block" aria-live="polite"><h3 id="verdict"></h3><span id="geometry"></span></div>
+<small>The modeled advantage is time-bounded. This demonstration assumes willing participation, feasible skill transfer and a common synthesis rule. Only these three controls are measured. Well-being remains an open question.</small></section>
+<footer><span>Relationship lab · 04</span><span>Local only · No data saved</span></footer>
+</main><script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id), set=(id,v)=>el(id).textContent=v;
+const tabs=[...document.querySelectorAll('nav button')];
+tabs.forEach((b,i)=>b.onclick=()=>{
+ tabs.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));
+ document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j)
+});
+function game(){
+ const g=data.games[[el('case').selectedIndex,el('expect').selectedIndex,el('mode').value].join('/')];
+ set('truth',g.totals[0].toFixed(1));set('bluff',g.totals[2].toFixed(1));
+ set('reply','Best reply for B · '+g.replies.map(x=>x==='false'?'bluff':x).join(' or '));
+ set('costs','Actual cost '+g.values[0]+' · Felt cost '+g.values[1]+' · Bluff payoff against truth '+g.values[2]+'. The personal cost ceiling is 1. Across all beliefs, B’s largest perceived advantage from bluffing is '+g.gap+' points.');
+ for(const [id,b] of [['low',g.cost],['eq',g.eq],['robust',g.robust]])set(id,b?'Yes':'No');
+ set('reason',g.eq&&g.replies[0]==='false'?'Truth is stable if both expect it. Under B’s current uncertainty, bluffing pays more than either honest option.':!g.eq?'At least one agent could do better by deviating from mutual truth.':!g.cost?'An equilibrium can still exceed someone’s disclosure budget.':'Mutual silence is also an equilibrium. Conditional release protects an unanswered offer, but cannot guarantee that anyone speaks.')
+}
+function discovery(){
+ const fit=el('hidden').value==='fit', [topics,out]=data.topics[el('priority').value+'/'+el('hidden').value];
+ set('story',fit?'Each can teach the exact skill the other hopes to learn.':'One requires public demonstrations. The other needs all practice to remain private.');
+ set('agenda',topics.join(' · '));
+ const options={'unresolved':['Unresolved','No inference about compatibility follows from an unanswered topic.'],
+ 'hold-scope-and-contain':['Pause this topic','Contain further use. No copying, follow-up demand or automatic invitation. Either person can decline the activity.'],
+ 'consider-separate-invitation':['A shared opportunity','Both freely disclosed a fit. They can consider a separate invitation to practice.'],
+ 'stop-this-step':['Stop this proposal','The stated conditions conflict for this activity. No broader judgment follows.']};
+ set('route',options[out][0]);set('detail',options[out][1])
+}
+function studio(){
+ const v=['t','s','e'].map(x=>el(x).value);v.forEach((n,i)=>set(['tv','sv','ev'][i],n));
+ const row=data.studios[[...v,+el('keep').checked].join('/')],plot=el('plots');plot.replaceChildren();
+ ['Solo, same time','Independent work pooled','Solo, double time','Ari afterward','Noor afterward'].forEach((label,i)=>{
+ const tag=document.createElement('div');tag.textContent=label+' · '+2**row[i];plot.append(tag);
+ const line=document.createElement('div');line.className='controls'+(i>2?' new':'');line.setAttribute('aria-hidden','true');
+ for(let j=0;j<8;j++){const d=document.createElement('span');if(j<2**row[i])d.className='on';line.append(d)}plot.append(line)
+ });
+ set('verdict',row[5]?'Both keep a new independent control':'No shared lead over every comparison');
+ set('geometry',row[5]?'Neither the pooled output nor the double-time solo route reaches touch in this budget.':row[2]===3?'The double-time solo route can also create touch.':!el('keep').checked?'Noor cannot use touch independently.':'The exchange and synthesis need more time.')
+}
+for(const id of ['case','expect','mode'])el(id).onchange=game;
+for(const id of ['priority','hidden'])el(id).onchange=discovery;
+for(const id of ['t','s','e','keep'])el(id).oninput=studio;
+game();discovery();studio();
+</script></body></html>

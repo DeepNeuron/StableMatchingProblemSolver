@@ -15,6 +15,19 @@ This is an offline research prototype with synthetic data. It sends no
 invitations, assigns no relationships and makes no determination of a
 participant's inner life. Keep private relationship histories out of this repo.
 
+## Mutual Choice IV · The Geometry of Becoming
+
+[Disclosure, discovery and independent capabilities](Becoming.md) asks when
+both people can be honest even under uncertainty. Switch between a missed
+opportunity and a missed boundary, then compare what each collaborator
+keeps after separation with what they could have learned alone.
+
+```sh
+python3 -m relationships.becoming_lab > Mutual-Choice-IV.html
+python3 -m relationships.becoming_audit
+python3 tests/verify_becoming.py  # Lean 4.19.0, Std only
+```
+
 ## Mutual Choice III · The Endogeneity of Desire
 
 [Origins, reciprocal growth and prediction](Desire.md) studies identical
