@@ -1,0 +1,34 @@
+{
+  "version": "mutual-choice-iii.1",
+  "scope": "synthetic pairs only",
+  "origin": {
+    "initial": [-2,-1,0,1,2],
+    "organic_change": [-2,-1,0,1,2],
+    "exposure": [false,true],
+    "response": [-2,-1,0,1,2],
+    "prefer_stay": "margin > 0",
+    "queries": [-2,0,2],
+    "depth": 3
+  },
+  "forecast": {
+    "train": [3101,4096],
+    "holdouts": {"fresh":[3102,2048],"lineage_shift":[3103,2048],"pilot_shift":[3104,2048]},
+    "channels": {
+      "H":"both have observed prior teaching success",
+      "G":"shared synthetic training lineage proxy",
+      "E":"time and resource slack",
+      "S":"compatible transfer interface",
+      "K":"each can teach the other's chosen skill",
+      "P":"both pass a low-stakes transfer and refusal pilot"
+    },
+    "before": ["","H","G","E","S","K","HG","HESK","HGESK"],
+    "after_pilot": ["P","HESKP","HGESKP"],
+    "estimator": "training cell frequency shrunk to training base rate",
+    "prior_weight": 16,
+    "loss": "mean squared probability error (Brier)",
+    "calibration_bins": 5,
+    "outcome": "both strictly expand portable options vs matched solo, each gaining their chosen skill with refusal, exit, authorship, viability and recovery preserved",
+    "stress": "invert lineage association or pilot association only; never train on holdouts"
+  },
+  "negative_controls": ["organic drift","inert exposure","shaped without flip","persistent trace","one-sided gain","more options but lost refusal","borrowed capacity","common opportunity","observer disagreement","missing evidence"]
+}
