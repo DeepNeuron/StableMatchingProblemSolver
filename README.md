@@ -15,6 +15,19 @@ This is an offline research prototype with synthetic data. It sends no
 invitations, assigns no relationships and makes no determination of a
 participant's inner life. Keep private relationship histories out of this repo.
 
+## Mutual Choice IX · The Irreplaceability of the Other
+
+[What can only be seen together?](Coupling.md) Separate the participants’
+records, give substitutes the event alignment, and test a common-cause
+replay. Edit all 256 three-person rules and let two observers discover
+which distinctions they need to translate each other's predictions.
+
+```sh
+python3 -m relationships.coupling_lab > Mutual-Choice-IX.html
+python3 -m relationships.coupling_audit
+python3 tests/verify_coupling.py  # Lean 4.19.0, Std only
+```
+
 ## Mutual Choice VIII · The Emergence of the Third Self
 
 [Reciprocal teaching and independent use](Emergence.md) asks what each

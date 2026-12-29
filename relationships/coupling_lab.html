@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mutual Choice IX · The Irreplaceability of the Other</title>
+<style>/*SHARED*/
+h1{font-size:clamp(36px,6vw,59px)}h2{margin-top:16px}.card{min-width:0}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.cells>*{font:600 15px monospace;border-radius:7px;padding:10px 0;text-align:center}
+.cells small{font:13px monospace;margin:0 0 7px;color:inherit}
+.yes{background:#22645c;color:white}.no{background:#f4ebda;color:#794323}
+.go{background:#a44328;color:white;border:0}button:hover{box-shadow:0 0 0 2px #ca8d6a}
+nav button:hover{box-shadow:none;color:#a44328}
+.line{flex-wrap:wrap}.line label{padding:0}select{max-width:100%}
+#dictionary{display:flex;gap:8px;flex-wrap:wrap}code{background:#e2efe6;padding:6px;border-radius:5px}
+#story,#diagnosis{font:24px/1.25 Georgia,serif;color:#8e4126}
+@media(max-width:440px){nav{gap:12px}nav button{font-size:13px}header span{max-width:125px}}
+</style></head><body><main>
+<header><b><svg width="42" height="28" viewBox="0 0 42 28" fill="none" stroke-width="2" aria-hidden="true"><circle cx="13" cy="15" r="11" stroke="#34766a"/><circle cx="29" cy="15" r="11" stroke="#b34e32"/><circle cx="21" cy="10" r="8" stroke="#748586"/></svg> Mutual Choice IX</b><span>Offline · Synthetic lab</span></header>
+<h1>The Irreplaceability <i>of the Other</i></h1>
+<p>Two people learn to give a signal together. A new pair can study every individual record. What would they need to reproduce the signal?</p>
+<nav aria-label="Experiments"><button>01 · Coupling</button><button>02 · Concepts</button><button>03 · BRIDGE</button></nav>
+<section>
+<h2>What disappears when the records come apart?</h2>
+<div class="grid">
+<div class="card"><label for="n">Participants</label><select id="n"><option value="2">2 · Dyad</option><option value="3">3 · Triad</option><option>4</option><option>5</option><option>6</option></select>
+<p id="intro"></p><button class="go" id="anchor">Reveal one joint event</button>
+<p id="story" aria-live="polite"></p></div>
+<div class="card"><div class="eyebrow">Two candidate rules · model view</div>
+<p>Each digit is one person's switch. The two numbers below it give the outcomes predicted by the odd and even rules.</p>
+<div class="cells" id="phases"></div><small id="subset"></small></div>
+</div><div class="out" id="results" aria-live="polite"></div>
+<div class="card"><h3>Give the new group the alignment</h3>
+<p id="replacement"></p><label><input type="checkbox" id="act">Change one action while holding the common source fixed</label>
+<p id="causal"></p></div>
+</section>
+<section hidden>
+<h2>Can the group invent a useful distinction?</h2>
+<p>Three people, eight settings. Choose a rule or edit any outcome. Each round splits a category when flipping the same switch sends its members to different categories.</p>
+<div class="grid">
+<div class="card"><label for="rule">Shared cue</label><select id="rule"><option value="254">Any switch on</option><option value="128">All switches on</option><option value="150">Odd number on</option><option value="105">Even number on</option><option value="170">Only A matters</option><option value="0">Always off</option><option value="custom" disabled>Custom table</option></select>
+<div id="edit" class="cells"></div><small>Switches read A, B, C from left to right. Tap a setting to reverse its cue.</small></div>
+<div class="card"><div class="line"><label for="depth">Distinction depth</label><b id="round"></b></div><input type="range" min="0" value="0" id="depth">
+<div id="types" class="cells"></div><small>Settings with the same letter are treated alike. Compare them as the vocabulary grows.</small></div>
+</div>
+<div class="out" id="scores" aria-live="polite"></div>
+<div class="card"><h3>From concepts to a meta-ontology</h3>
+<p id="meta"></p><button id="reverse">Reverse every cue</button> <button id="translate" class="go">Test this vocabulary →</button></div>
+</section>
+<section hidden>
+<h2>When can one agent speak for a distinction?</h2>
+<p>CYBERAN carries the scoped observations. A and B independently name categories from different coordinate orders. BRIDGE tests whether A's label determines B's final label on every matched setting.</p>
+<div class="grid"><div class="card">
+<label for="mode">Review conditions</label><select id="mode"><option>Complete correspondence</option><option>One setting unmatched</option><option>One participant withdrew</option></select>
+<label for="step">A’s vocabulary</label><select id="step"></select>
+<p><small>Uses the rule you chose under Concepts. The default cue turns on when anyone switches on.</small></p></div>
+<div class="card" aria-live="polite"><div class="eyebrow" id="state"></div>
+<p id="diagnosis"></p><div id="dictionary"></div><p id="explain"></p><button id="deepen" class="go">Refine A’s vocabulary</button></div></div>
+<div class="card"><h3>Where the instrument stops</h3><p>Even a perfect dictionary can preserve a consistent mistake. Two groups can attach opposite meanings to the same cue. A translation grants no permission to act. A missing record or a withdrawal stops this review.</p></div>
+</section>
+<footer><span>Mutual Choice · IX</span><span>Binary model · No personal data</span></footer></main>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id);
+const bits=(x,n=3)=>x.toString(2).padStart(n,'0').split('').reverse().join('');
+const tiles=items=>items.map(([label,value])=>'<div><div class="eyebrow">'+label+'</div><b>'+value+'</b></div>').join('');
+const nav=[...document.querySelectorAll('nav button')];
+function tab(i){
+ nav.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j);
+ if(i===2)diagnose();
+}
+nav.forEach((b,i)=>b.onclick=()=>tab(i));
+let revealed=false;
+function joint(){
+ const n=+el('n').value, r=data.controls[n], m=r.rule.length;
+ el('intro').textContent='Keep all counts for every group of '+(n-1)+' out of '+n+' participants. Each partial setting shows one on and one off. Which rule produced the cue?';
+ el('anchor').textContent=revealed?'Hide joint event':'Reveal one joint event';
+ el('story').textContent=revealed?bits(0,n)+' gave 0. Only the odd rule fits.':'Both rules fit every count.';
+ el('phases').innerHTML=r.rule.slice(0,8).map((v,x)=>'<div class="'+(revealed&&x===0?'yes':'no')+'"><small>'+bits(x,n)+'</small>'+v+' / '+(1-v)+'</div>').join('');
+ el('subset').textContent='Showing '+Math.min(m,8)+' of '+m+' settings. The observer sees counts until you reveal an event.';
+ el('results').innerHTML=tiles([['Underlying events',m],['Joint anchors',+revealed],['Rules still possible',revealed?1:2]]);
+ el('replacement').textContent='With aligned records, substitutes reproduce all '+m+' cues. Pair A’s records with the events where A did the opposite and every prediction reverses.';
+ el('causal').textContent=el('act').checked?'The responsive cue flips. The replay stays fixed. They differ on all '+r.intervention_disagreements+' single-switch tests.':'A common source could drive both the switches and the cue. That replay matches all '+r.passive_events+' observed events.';
+}
+el('anchor').onclick=()=>{revealed=!revealed;joint()};
+el('n').onchange=()=>{revealed=false;joint()};el('act').onchange=joint;
+let code=254;
+function setRule(c){
+ code=c;
+ el('rule').value=[...el('rule').options].some(o=>o.value===String(c))?c:'custom';
+ const row=data.cases[c],end=row.layers.length-1;
+ el('depth').max=end;el('depth').value=0;el('depth').disabled=!end;
+ el('step').innerHTML=row.layers.map((l,i)=>'<option value="'+i+'">Round '+i+' · '+new Set(l).size+' categories</option>').join('');
+ el('edit').innerHTML=row.layers[0].map((_,x)=>'<button class="'+((c>>x)&1?'yes':'no')+'"><small>'+bits(x)+'</small>'+((c>>x)&1?'On':'Off')+'</button>').join('');
+ el('edit').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{setRule(code^(1<<i));el('edit').children[i].focus()});
+ concepts();
+}
+function concepts(){
+ const d=+el('depth').value,row=data.cases[code],l=row.layers[d];
+ el('round').textContent=d+' / '+(row.layers.length-1);
+ el('types').innerHTML=l.map((v,x)=>'<div style="background:hsl('+(155+v*49)%360+' 42% 85%)"><small>'+bits(x)+'</small>'+String.fromCharCode(65+v)+'</div>').join('');
+ el('scores').innerHTML=tiles([['Categories',new Set(l).size],['Missed ordered pairs',row.gap[d]],['Final categories',new Set(row.layers.at(-1)).size]]);
+ el('meta').textContent='A missed pair looks identical now but some sequence of flips separates it. Across all 256 rules, there are '+data.total+' distinct final ways to group settings. This grouping is shared by '+row.peers+' rules. Reverse every cue and the grouping survives while every output changes.';
+}
+function diagnose(){
+ const d=+el('step').value,r=data.cases[code].attempts[d],mode=el('mode').selectedIndex;
+ const status=[r.status,data.partial,data.refusal][mode];
+ el('state').textContent='Review · '+status;
+ el('dictionary').innerHTML='';
+ el('deepen').hidden=status!=='loss';
+ let title,note;
+ if(status==='exact'){
+ title='A can translate every category.';
+ el('dictionary').innerHTML=r.mapping.map(([a,b])=>'<code>'+a+' → '+b+'</code>').join('');
+ note='Each source label has one target here. The agents still keep their own records.';
+ }else if(status==='loss'){
+ const [x,y]=r.collision;
+ title=bits(x)+' and '+bits(y)+' share a label for A.';
+ note='Flip '+r.word.join(' then ')+' in both settings. The cues diverge. This is a shortest experiment that exposes the missing distinction.';
+ }else if(mode===1){title='One correspondence is missing.';note='No complete dictionary can be certified.'}
+ else{title='Review closed.';note='The join stops before reading the packets.'}
+ el('diagnosis').textContent=title;el('explain').textContent=note;
+}
+el('depth').oninput=concepts;el('rule').onchange=e=>setRule(+e.target.value);
+el('reverse').onclick=()=>setRule(code^255);
+el('translate').onclick=()=>{el('step').value=el('depth').value;tab(2);nav[2].focus()};
+el('step').onchange=el('mode').onchange=diagnose;
+el('deepen').onclick=()=>{el('step').selectedIndex++;diagnose()};
+joint();setRule(code);tab(0);
+</script></body></html>
