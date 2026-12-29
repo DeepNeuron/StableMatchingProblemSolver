@@ -15,6 +15,19 @@ This is an offline research prototype with synthetic data. It sends no
 invitations, assigns no relationships and makes no determination of a
 participant's inner life. Keep private relationship histories out of this repo.
 
+## Mutual Choice XI · The Birth of a Shared World
+
+[What can two agents represent together, and what can each keep on exit?](Shared.md)
+Give each agent one live bit. Discover alternative axes for the same world,
+try the cycle that breaks independent updates and explore which voluntary
+questions or portable resources protect each person's distinctions.
+
+```sh
+python3 -m relationships.shared_lab > Mutual-Choice-XI.html
+python3 -m relationships.shared_audit
+python3 tests/verify_shared.py  # Lean 4.19.0, Std only
+```
+
 ## Mutual Choice X · The Co-Evolution of Meaning
 
 [Can a pair invent a distinction neither could identify alone?](Meaning.md)
