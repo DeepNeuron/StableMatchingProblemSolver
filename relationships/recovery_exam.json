@@ -1,0 +1,13 @@
+{
+  "version": "mutual-choice-v.recovery.1",
+  "scope": "Added after the economic design. Abstract response dynamics only. No device control or individual inference.",
+  "hypothesis": "Connection depth and peak shock each rise, integrated disruption falls, agency remains intact.",
+  "model": "Depth and peak are independent inputs. Shock at tick k = peak * (1 - 1 / duration)^k, duration >= 1. Integrated disruption includes tick zero.",
+  "comparison": "Both candidates vs baseline, with and without access to the modeled support. No withdrawal experiment on people.",
+  "depth": [1, 2, 3, 4],
+  "peak": [1, 2, 3, 4],
+  "duration": [1, 2, 3, 4],
+  "ticks": 12,
+  "attacks": ["muted report", "lost warning response", "outside control", "unknown authorship", "support dependence", "blunted connection", "unbounded peak", "repeated shocks"],
+  "checks": ["finite sum plus residual", "identical reports with different disruption", "bounded and unbounded peak", "strict tradeoff"]
+}
