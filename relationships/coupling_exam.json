@@ -1,0 +1,26 @@
+{
+  "version": "mutual-choice-ix.1",
+  "scope": "Synthetic dyads and n-adic groups. Binary gestures, one shared observed cue, no subjective or identity inference.",
+  "observer_panel": {
+    "sizes": [2, 3, 4],
+    "mechanisms": "Every deterministic binary response table on the full binary cube",
+    "views": "For every subset of exactly k participants retain labelled outcome counts by local setting. Drop cross-subset event correspondence. Compare k=0 through n.",
+    "primary": "number of candidate mechanisms consistent with the view, minimum identifying order",
+    "attack": "compare independent direct histogram bucketing to top-order collision characterization"
+  },
+  "substitution": {
+    "sizes": [2, 3, 4, 5, 6],
+    "contrast": "complementary even and odd response tables",
+    "controls": ["all proper marginal tables", "same aligned observations under new identities", "mispaired events", "one full targeted observation", "common-cause replay", "single-participant intervention"],
+    "accounting": "equal underlying factorial trials; count additional probes and explicitly distinguish event correspondence"
+  },
+  "concepts": {
+    "sizes": [2, 3],
+    "initial": "current cue",
+    "refinement": "split by labelled single-participant toggle responses to existing classes until stable",
+    "gap": "ordered state pairs still conflated despite a distinguishing intervention sequence",
+    "transfer": "all words of length n+1 through 2n, prediction from learned quotient transitions",
+    "meta": "group response tables by identical partitions over explicitly aligned settings, retaining separate label maps and original observations",
+    "attacks": ["wrong polarity", "equally sized incomparable partitions", "missing evidence", "conflicting correspondence", "refinement versus mere renaming", "withdrawal", "no inherited consent"]
+  }
+}
